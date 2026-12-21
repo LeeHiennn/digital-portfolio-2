@@ -708,13 +708,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const searchInput = document.getElementById('taskbar-search');
     const searchResults = document.getElementById('search-results');
     const searchIndex = [
-      { title: 'Giới thiệu bản thân & Sở thích', sub: 'Trang Chủ · Hồi 2 & 3', url: 'index.html#act-2', kw: 'gioi thieu mai anh thu k71 vhb' },
-      { title: 'Bài 1 · Quản lý Tệp tin & PARA', sub: 'Trang Dự án · Mục 1.4', url: 'projects.html#task-1', kw: 'bai 1 para tep tin thu muc' },
-      { title: 'Bài 2 · 6 Toán tử & 15 Nguồn Harvard', sub: 'Trang Dự án · Mục 2.4', url: 'projects.html#task-2', kw: 'bai 2 tim kiem harvard toan tu tran thi viet trung' },
-      { title: 'Bài 3 · Prompt Engineering C-R-E-A-T-E', sub: 'Trang Dự án · Mục 3.4', url: 'projects.html#task-3', kw: 'bai 3 prompt engineering cot attention rag' },
-      { title: 'Bài 4 · Hợp tác Trực tuyến Kanban & RACI', sub: 'Trang Dự án · Mục 4.4', url: 'projects.html#task-4', kw: 'bai 4 kanban notion raci nhom' },
-      { title: 'Bài 5 · Hồn núi rừng (AI Thơ ca DTTS)', sub: 'Trang Dự án · Mục 5.4', url: 'projects.html#task-5', kw: 'bai 5 hon nui rung tho ca tts podcast' },
-      { title: 'Bài 6 · 7-P AI Có trách nhiệm', sub: 'Trang Dự án · Mục 6.4', url: 'projects.html#task-6', kw: 'bai 6 7-p dao duc ai unesco eu act' },
+      { title: 'Giới thiệu bản thân & Hồ sơ sinh viên', sub: 'Trang Chủ · Hồi 2 & 3', url: 'index.html#act-2', kw: 'gioi thieu mai anh thu k71 vhb ussh' },
+      { title: 'Bài 1 · 10 bước File Explorer & Recycle Bin', sub: 'Trang Dự án · Mục 1.4', url: 'projects.html#task-1', kw: 'bai 1 file explorer ghichuquantrong recycle bin' },
+      { title: 'Bài 2 · 15 Nguồn Harvard PGS.TS Trần Thị Việt Trung', sub: 'Trang Dự án · Mục 2.4', url: 'projects.html#task-2', kw: 'bai 2 tim kiem harvard tran thi viet trung' },
+      { title: 'Bài 3 · Prompt Engineering (35% → 96%) & C-R-E-A-T-E', sub: 'Trang Dự án · Mục 3.4', url: 'projects.html#task-3', kw: 'bai 3 prompt engineering cot attention feynman rag' },
+      { title: 'Bài 4 · Nhóm Trực tuyến Trello (Nghệ thuật Chèo)', sub: 'Trang Dự án · Văn học dân gian', url: 'projects.html#task-4', kw: 'bai 4 trello google docs drive cheo quan am thi kinh' },
+      { title: 'Bài 5 · Cẩm nang & Infographic Deepfake & Phishing', sub: 'Trang Dự án · 7 công cụ AI', url: 'projects.html#task-5', kw: 'bai 5 deepfake phishing 3 khong 3 kiem infographic canva' },
+      { title: 'Bài 6 · Chính sách 4 ĐH & 7 Nguyên tắc AI Có trách nhiệm', sub: 'Trang Dự án · Tuần 6', url: 'projects.html#task-6', kw: 'bai 6 dao duc ai vnu1001 fpt rmit bach khoa 7 nguyen tac' },
       { title: 'Trang Tổng kết & Lộ trình 3 Giai đoạn', sub: 'Tự sự cá nhân · Tiêu chí 8', url: 'reflection.html', kw: 'tong ket lo trinh khoa luan' },
       { title: 'Bản tổng hợp PDF A4 (In ấn)', sub: 'Xuất hồ sơ · Mục VI', url: 'print-portfolio.html', kw: 'in a4 pdf ho so print' },
     ];
