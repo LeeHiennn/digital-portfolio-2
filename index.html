@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Folio 02 · Scrapbook Digital Portfolio — Mai Anh Thư (K71-VH.B)</title>
+  <meta name="description" content="Digital Portfolio phong cách Gingham Scrapbook của Mai Anh Thư (K71-VH.B, MSV 26032827) — Sinh viên Ngành Văn học ứng dụng Công nghệ số, Prompt Engineering và AI có trách nhiệm." />
+  <meta name="theme-color" content="#689AD4" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="Folio 02 · Scrapbook Digital Portfolio — Mai Anh Thư (K71-VH.B)" />
+  <meta property="og:description" content="Digital Portfolio phong cách Gingham Scrapbook của Mai Anh Thư (K71-VH.B, MSV 26032827) — Sinh viên Ngành Văn học ứng dụng Công nghệ số, Prompt Engineering và AI có trách nhiệm." />
+  <meta property="og:image" content="https://YOUR-DOMAIN/assets/images/og-cover.jpg" />
+  <meta property="og:url" content="https://YOUR-DOMAIN/index.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/favicon-180.png" />
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('has-gsap');
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Coiny&family=Dancing+Script:wght@700&family=JetBrains+Mono:wght@400;500;600;700&family=Lobster&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="page-curtain" aria-hidden="true">
+    <span class="curtain-half is-left"></span>
+    <span class="curtain-half is-right"></span>
+  </div>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <div class="custom-cursor" id="custom-cursor" aria-hidden="true">
+    <span class="custom-cursor-label" id="custom-cursor-label"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a href="index.html" class="brand" data-transition>
+        <span class="brand-mark" aria-hidden="true">02</span>
+        <span class="brand-text">
+          <span class="brand-title">Mai Anh Thư</span>
+          <span class="brand-sub">K71-VH.B · 26032827</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="index.html" class="active" data-transition>Giới thiệu</a>
+        <a href="projects.html" data-transition>Dự án (6 Bài)</a>
+        <a href="reflection.html" data-transition>Tổng kết</a>
+        <a href="assets/docs/Portfolio_Mai_Anh_Thu_26032827.pdf" class="nav-mobile-only" target="_blank" rel="noopener">Tải PDF Hồ sơ</a>
+        <a href="print-portfolio.html" class="nav-mobile-only" data-transition>Bản in A4</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline btn-sm" id="open-files-btn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 012-2h5l2 2h7a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V6z"/></svg>
+          Tài liệu PDF
+        </button>
+        <a href="print-portfolio.html" class="btn btn-primary btn-sm" data-transition data-magnetic>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v7H6v-7z"/></svg>
+          Bản in A4
+        </a>
+      </div>
+
+      <button class="mobile-toggle" type="button" aria-label="Mở menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================================================================
+         HỒI 1: FULL-SCREEN GINGHAM SCRAPBOOK COVER (Reference Image 1)
+         ================================================================ -->
+    <section class="cover-stage" id="hero-stage">
+      <div class="cover-meta-bar">
+        <span class="cover-meta-chip" data-cover-meta>FOLIO NO. 02 · NHÂN VĂN SỐ</span>
+        <span class="cover-meta-chip" data-cover-meta>MSV 26032827 · K71-VH.B</span>
+      </div>
+
+      <div class="cover-canvas">
+        <!-- Left Stamp & Hand-Drawn Burst -->
+        <div class="cover-stamp-col" id="cover-col-left">
+          <svg class="doodle-burst cover-doodle-tl" viewBox="0 0 100 100" aria-hidden="true" data-idle-doodle>
+            <path d="M50 4 L57 38 L88 18 L66 46 L96 52 L65 60 L85 88 L55 66 L48 96 L42 65 L14 84 L36 56 L5 49 L36 42 L16 14 L44 37 Z" fill="currentColor" />
+          </svg>
+
+          <button type="button" class="cover-stamp-btn" data-hero-anim data-cursor="PHÓNG TO" aria-label="Phóng to ảnh chân dung Mai Anh Thư">
+            <div class="stamp-wrap cover-stamp-left" data-idle-stamp-left>
+              <svg class="stamp-paperclip" viewBox="0 0 64 32" aria-hidden="true">
+                <path d="M12 16 H48 C56 16 56 4 46 4 H18 C6 4 6 24 20 24 H52" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+              </svg>
+              <div class="stamp-card">
+                <div class="stamp-inner">
+                  <picture>
+                    <source type="image/webp" srcset="assets/images/author-portrait.webp" />
+                    <img src="assets/images/author-portrait.jpg" width="681" height="1024" decoding="async" alt="Chân dung sinh viên Mai Anh Thư, lớp K71-VH.B" />
+                  </picture>
+                </div>
+              </div>
+            </div>
+          </button>
+
+          <svg class="doodle-star cover-star-md" viewBox="0 0 40 40" aria-hidden="true" data-idle-doodle>
+            <polygon points="20,2 25,14 38,15 28,24 31,37 20,30 9,37 12,24 2,15 15,14" fill="currentColor" />
+          </svg>
+        </div>
+
+        <!-- Center Oversized Sticker Lockup -->
+        <div class="cover-center-stack">
+          <div class="cover-title-lockup">
+            <span class="tape-badge badge-tan tape-year-top" data-hero-anim data-idle-tape>2026</span>
+
+            <div class="cover-script-wrap" data-hero-anim>
+              <span class="script-sticker cover-script-title" data-idle-script>digital · văn học</span>
+            </div>
+
+            <div class="cover-bubble-wrap" data-hero-anim>
+              <h1 class="portfolio-chunky" data-idle-bubble>Portfolio</h1>
+            </div>
+
+            <span class="tape-badge badge-tan tape-role-bottom" data-hero-anim data-idle-tape>Văn học<br />&amp; Công nghệ số</span>
+          </div>
+
+          <div data-hero-anim>
+            <div class="cover-handle-plaque" data-idle-plaque>
+              <span>@MAIANHTHU</span>
+              <span>·</span>
+              <span>MSV 26032827</span>
+              <span>·</span>
+              <span>NHẬP MÔN CÔNG NGHỆ SỐ &amp; AI</span>
+            </div>
+          </div>
+
+          <div class="cover-cta-row" data-hero-anim>
+            <a href="projects.html" class="btn btn-primary" data-transition data-magnetic>Khám phá 6 Bài tập Dự án →</a>
+            <a href="#act-2" class="btn btn-outline">Đọc Giới thiệu ↓</a>
+          </div>
+        </div>
+
+        <!-- Right Stamp & Hand-Drawn Burst -->
+        <div class="cover-stamp-col" id="cover-col-right">
+          <svg class="doodle-star cover-star-sm" viewBox="0 0 40 40" aria-hidden="true" data-idle-doodle>
+            <polygon points="20,2 25,14 38,15 28,24 31,37 20,30 9,37 12,24 2,15 15,14" fill="currentColor" />
+          </svg>
+
+          <button type="button" class="cover-stamp-btn" data-hero-anim data-cursor="PHÓNG TO" aria-label="Phóng to poster sáng tạo AI Hồn núi rừng">
+            <div class="stamp-wrap cover-stamp-right" data-idle-stamp-right>
+              <svg class="stamp-paperclip" viewBox="0 0 64 32" aria-hidden="true">
+                <path d="M12 16 H48 C56 16 56 4 46 4 H18 C6 4 6 24 20 24 H52" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+              </svg>
+              <div class="stamp-card">
+                <div class="stamp-inner">
+                  <picture>
+                    <source type="image/webp" srcset="assets/images/task5-ai-poetry-poster.webp" />
+                    <img src="assets/images/task5-ai-poetry-poster.jpg" width="864" height="1152" decoding="async" alt="Poster minh họa thơ ca Hồn núi rừng — sản phẩm Bài 5" />
+                  </picture>
+                </div>
+              </div>
+            </div>
+          </button>
+
+          <svg class="doodle-burst cover-doodle-br" viewBox="0 0 100 100" aria-hidden="true" data-idle-doodle>
+            <path d="M50 4 L57 38 L88 18 L66 46 L96 52 L65 60 L85 88 L55 66 L48 96 L42 65 L14 84 L36 56 L5 49 L36 42 L16 14 L44 37 Z" fill="currentColor" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         HỒI 2: SPECKLED PAPER SHEET — GIỚI THIỆU & THỐNG KÊ (Image 2)
+         ================================================================ -->
+    <section class="sheet-section" id="act-2">
+      <div class="paper-sheet" data-scroll-skew>
+        <div class="spread-head-center" data-scroll-pop>
+          <span class="spread-kicker">Phần I · Hồ sơ Sinh viên &amp; Sổ tay Chân dung</span>
+          <h2 class="script-sticker spread-script-lg">Giới thiệu</h2>
+        </div>
+
+        <div class="about-collage-grid">
+          <!-- Left Big Cobalt Stats -->
+          <div class="stats-stack" data-scroll-stagger>
+            <div>
+              <span class="stat-block-number" data-count="6" data-suffix="/6">6/6</span>
+              <span class="stat-block-label">Nhiệm vụ thành phần hoàn thiện</span>
+            </div>
+            <div>
+              <span class="stat-block-number" data-count="15" data-suffix="+">15+</span>
+              <span class="stat-block-label">Nguồn học thuật chuẩn Harvard</span>
+            </div>
+            <div>
+              <span class="stat-block-number" data-count="7" data-suffix="">7</span>
+              <span class="stat-block-label">Nguyên tắc AI có trách nhiệm</span>
+            </div>
+          </div>
+
+          <!-- Center Double Postage Stamp Collage -->
+          <div class="about-center-collage" data-sticker-parallax>
+            <span class="tape-badge badge-crimson about-tag-red">Phê bình Văn học</span>
+
+            <div class="stamp-wrap about-main-stamp" data-cursor="PHÓNG TO">
+              <div class="stamp-card">
+                <div class="stamp-inner">
+                  <picture>
+                    <source type="image/webp" srcset="assets/images/author-portrait.webp" />
+                    <img src="assets/images/author-portrait.jpg" width="681" height="1024" decoding="async" loading="lazy" alt="Chân dung Mai Anh Thư — Sinh viên K71-VH.B" />
+                  </picture>
+                </div>
+              </div>
+            </div>
+
+            <div class="stamp-wrap about-mini-stamp" data-cursor="PHÓNG TO">
+              <div class="stamp-card">
+                <div class="stamp-inner">
+                  <picture>
+                    <source type="image/webp" srcset="assets/images/task5-ai-poetry-poster.webp" />
+                    <img src="assets/images/task5-ai-poetry-poster.jpg" width="864" height="1152" decoding="async" loading="lazy" alt="Ấn phẩm AI thơ ca dân tộc thiểu số" />
+                  </picture>
+                </div>
+              </div>
+            </div>
+
+            <span class="tape-badge badge-lemon about-tag-yellow">Nhân văn số &amp; AI</span>
+          </div>
+
+          <!-- Right Cobalt Greeting & Bio Copy -->
+          <div data-scroll-stagger>
+            <h3 class="about-greeting">Xin chào, mình là<br />Mai Anh Thư!</h3>
+            <div class="about-copy">
+              <p>
+                Chào mừng bạn đến với <strong>Digital Portfolio</strong> của tôi (<strong>Mai Anh Thư — MSV: 26032827, lớp K71-VH.B</strong>). Đây là không gian hệ thống hóa toàn bộ hành trình học tập môn <em>Nhập môn Công nghệ số &amp; Ứng dụng Trí tuệ nhân tạo</em>.
+              </p>
+              <p>
+                Là sinh viên ngành <strong>Văn học</strong>, tôi dành nhiều đam mê cho nghiên cứu lịch sử phê bình văn học Việt Nam và thơ ca các dân tộc thiểu số sau Đổi mới. Ngoài giờ đọc văn bản tại thư viện, tôi thích số hóa ghi chú đọc sách, phân tích diễn ngôn báo chí và thử nghiệm các công cụ sáng tạo đa phương tiện.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         HỒI 3: SPECKLED PAPER SHEET — MỤC TIÊU & LỘ TRÌNH (Image 3)
+         ================================================================ -->
+    <section class="sheet-section" id="act-3">
+      <div class="paper-sheet" data-scroll-skew>
+        <div class="journey-collage-grid">
+          <div class="journey-left" data-scroll-pop>
+            <span class="spread-kicker">Định hướng &amp; Sứ mệnh Portfolio</span>
+            <h2 class="script-sticker spread-script-lg">Hành trình</h2>
+
+            <div class="journey-stamp-wrap" data-sticker-parallax>
+              <svg class="doodle-burst journey-burst" viewBox="0 0 100 100" aria-hidden="true">
+                <path d="M50 4 L57 38 L88 18 L66 46 L96 52 L65 60 L85 88 L55 66 L48 96 L42 65 L14 84 L36 56 L5 49 L36 42 L16 14 L44 37 Z" fill="currentColor" />
+              </svg>
+              <div class="stamp-wrap journey-stamp" data-cursor="PHÓNG TO">
+                <svg class="stamp-paperclip" viewBox="0 0 64 32" aria-hidden="true">
+                  <path d="M12 16 H48 C56 16 56 4 46 4 H18 C6 4 6 24 20 24 H52" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+                </svg>
+                <div class="stamp-card">
+                  <div class="stamp-inner">
+                    <picture>
+                      <source type="image/webp" srcset="assets/images/task1-folder-explorer.webp" />
+                      <img src="assets/images/task1-folder-explorer.png" width="1200" height="720" decoding="async" loading="lazy" alt="Cấu trúc quản lý tệp khoa học chuẩn PARA — Mai Anh Thư" />
+                    </picture>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="journey-items" id="journey-timeline" data-scroll-stagger>
+            <div class="journey-rail" aria-hidden="true">
+              <div class="journey-rail-fill"></div>
+            </div>
+
+            <article class="journey-item">
+              <div class="journey-badge-row">
+                <span class="tape-badge badge-crimson">I. Giới thiệu &amp; Sở thích</span>
+                <span class="tape-badge badge-lemon">K71-VH.B</span>
+              </div>
+              <h3>Phê bình Văn học &amp; Tư duy Nhân văn số</h3>
+              <p>
+                Kết nối nền tảng cảm thụ văn chương truyền thống với tư duy tổ chức dữ liệu khoa học, phân tích diễn ngôn báo chí và công cụ AI thế hệ mới.
+              </p>
+            </article>
+
+            <article class="journey-item">
+              <div class="journey-badge-row">
+                <span class="tape-badge badge-crimson">II. Mục tiêu Học tập</span>
+                <span class="tape-badge badge-lemon">2026</span>
+              </div>
+              <h3>Từ kỹ năng số nền tảng đến Khóa luận tốt nghiệp</h3>
+              <p>
+                <strong>Ngắn hạn:</strong> Thành thạo quản lý tệp khoa học, khai thác CSDL học thuật bằng toán tử nâng cao và thiết kế Prompt đối chứng chính xác. <strong>Dài hạn:</strong> Ứng dụng Nhân văn số (Digital Humanities) và AI có trách nhiệm vào khóa luận tốt nghiệp, biên tập xuất bản và giảng dạy Ngữ văn.
+              </p>
+            </article>
+
+            <article class="journey-item">
+              <div class="journey-badge-row">
+                <span class="tape-badge badge-crimson">III. Sứ mệnh Portfolio</span>
+                <span class="tape-badge badge-lemon">6 BÀI TẬP</span>
+              </div>
+              <h3>Thể hiện năng lực số &amp; Lưu trữ tập trung</h3>
+              <p>
+                Minh chứng năng lực số bằng sản phẩm thật thay vì lý thuyết suông; tích hợp đầy đủ báo cáo PDF, ảnh minh họa và sản phẩm đa phương tiện trên một địa chỉ web thống nhất.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         HỒI 4: PINNED HORIZONTAL SPECIMEN GALLERY (PHẦN II — 6 BÀI TẬP)
+         ================================================================ -->
+    <section class="sheet-section gallery-stage" id="gallery-stage">
+      <div class="paper-sheet">
+        <div class="gallery-head-flex" data-scroll-pop>
+          <div>
+            <span class="spread-kicker">Phần II · Triển lãm 6 Chương Dự án</span>
+            <h2 class="section-title">Tổng quan Sản phẩm Dự án (Bài 1 → Bài 6)</h2>
+            <p class="section-lead">
+              Mỗi bài tập được biên tập theo cấu trúc thống nhất: <em>Mục tiêu → Quy trình &amp; Kỹ thuật thực hiện → Minh chứng trực quan &amp; Sản phẩm hoàn thiện</em>. Cuộn xuống hoặc chọn nhanh mã bài để lướt qua từng tư liệu.
+            </p>
+          </div>
+          <a href="projects.html" class="btn btn-cobalt btn-sm" data-transition>Xem Chuyên khảo đầy đủ →</a>
+        </div>
+
+        <div class="gallery-bar">
+          <div class="gallery-status" aria-live="polite">
+            <span>Tư liệu <strong id="gallery-current">01</strong> / 06</span>
+            <div class="gallery-progress-track" aria-hidden="true">
+              <div class="gallery-progress-fill" id="gallery-progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="gallery-jumps" role="group" aria-label="Chuyển nhanh tới từng bài tập trong triển lãm">
+            <button class="gallery-jump is-active" type="button" data-slide="0" aria-pressed="true">01</button>
+            <button class="gallery-jump" type="button" data-slide="1" aria-pressed="false">02</button>
+            <button class="gallery-jump" type="button" data-slide="2" aria-pressed="false">03</button>
+            <button class="gallery-jump" type="button" data-slide="3" aria-pressed="false">04</button>
+            <button class="gallery-jump" type="button" data-slide="4" aria-pressed="false">05</button>
+            <button class="gallery-jump" type="button" data-slide="5" aria-pressed="false">06</button>
+          </div>
+        </div>
+
+        <div class="gallery-viewport">
+          <div class="gallery-track" id="gallery-track">
+            <article class="specimen-card is-current" data-slide-index="0">
+              <div class="specimen-top">
+                <span>Bài 01 · Mục 1.4 · Quản trị dữ liệu</span>
+                <strong>Specimen 01</strong>
+              </div>
+              <div class="specimen-media">
+                <picture>
+                  <source type="image/webp" srcset="assets/images/task1-folder-explorer.webp" />
+                  <img src="assets/images/task1-folder-explorer.png" width="1200" height="720" decoding="async" alt="Minh họa cây thư mục và quy tắc đặt tên tệp Bài 1" />
+                </picture>
+              </div>
+              <div class="specimen-body">
+                <h3>Thao tác cơ bản với Tệp tin &amp; Thư mục</h3>
+                <p>Thiết kế cây thư mục chuẩn PARA + mã môn, quy tắc đặt tên không dấu kèm phiên bản và chiến lược sao lưu 3-2-1.</p>
+                <a href="projects.html#task-1" class="specimen-link" data-transition>Đọc bài 01 →</a>
+              </div>
+            </article>
+
+            <article class="specimen-card" data-slide-index="1">
+              <div class="specimen-top">
+                <span>Bài 02 · Mục 2.4 · Tìm kiếm học thuật</span>
+                <strong>Specimen 02</strong>
+              </div>
+              <div class="specimen-media">
+                <picture>
+                  <source type="image/webp" srcset="assets/images/task2-search-operators.webp" />
+                  <img src="assets/images/task2-search-operators.png" width="1200" height="760" decoding="async" alt="Minh họa 6 toán tử tìm kiếm học thuật Bài 2" />
+                </picture>
+              </div>
+              <div class="specimen-body">
+                <h3>Tìm kiếm &amp; Đánh giá Thông tin Học thuật</h3>
+                <p>Khai thác 6 toán tử tìm kiếm nâng cao cho đề tài PGS.TS Trần Thị Việt Trung, thẩm định 15 nguồn chuẩn Harvard.</p>
+                <a href="projects.html#task-2" class="specimen-link" data-transition>Đọc bài 02 →</a>
+              </div>
+            </article>
+
+            <article class="specimen-card" data-slide-index="2">
+              <div class="specimen-top">
+                <span>Bài 03 · Mục 3.4 · Prompt Engineering</span>
+                <strong>Specimen 03</strong>
+              </div>
+              <div class="specimen-matrix">
+                <span class="specimen-matrix-label">Khung Thực nghiệm · 3 Cấp độ Prompt</span>
+                <h4>C-R-E-A-T-E &amp; Cơ chế LLM</h4>
+                <ul>
+                  <li><strong>Cấp 1 (Naive):</strong> Câu lệnh ngắn zero-shot, dễ mất số liệu.</li>
+                  <li><strong>Cấp 2 (Structured):</strong> Rõ bố cục, đối tượng &amp; giới hạn từ.</li>
+                  <li><strong>Cấp 3 (Engineered):</strong> <em>Attention Steering</em> + <em>CoT</em> + <em>Negative Constraints</em>.</li>
+                </ul>
+              </div>
+              <div class="specimen-body">
+                <h3>Viết Prompt hiệu quả cho Tác vụ Học tập</h3>
+                <p>Thực nghiệm đối chứng 3 cấp độ Prompt qua 3 tác vụ + phân tích cơ chế LLM (CoT, Attention Steering, C-R-E-A-T-E).</p>
+                <a href="projects.html#task-3" class="specimen-link" data-transition>Đọc bài 03 →</a>
+              </div>
+            </article>
+
+            <article class="specimen-card" data-slide-index="3">
+              <div class="specimen-top">
+                <span>Bài 04 · Mục 4.4 · Hợp tác trực tuyến</span>
+                <strong>Specimen 04</strong>
+              </div>
+              <div class="specimen-media">
+                <picture>
+                  <source type="image/webp" srcset="assets/images/task4-kanban-board.webp" />
+                  <img src="assets/images/task4-kanban-board.png" width="1200" height="660" decoding="async" alt="Minh họa bảng Kanban và ma trận RACI Bài 4" />
+                </picture>
+              </div>
+              <div class="specimen-body">
+                <h3>Công cụ Hợp tác Trực tuyến cho Dự án Nhóm</h3>
+                <p>Điều phối nhóm K71-VH.B trên Notion Kanban, Google Drive phân quyền và Google Docs với cổng phản biện chéo.</p>
+                <a href="projects.html#task-4" class="specimen-link" data-transition>Đọc bài 04 →</a>
+              </div>
+            </article>
+
+            <article class="specimen-card" data-slide-index="4">
+              <div class="specimen-top">
+                <span>Bài 05 · Mục 5.4 · Sáng tạo đa phương tiện</span>
+                <strong>Specimen 05</strong>
+              </div>
+              <div class="specimen-media is-portrait">
+                <picture>
+                  <source type="image/webp" srcset="assets/images/task5-ai-poetry-poster.webp" />
+                  <img src="assets/images/task5-ai-poetry-poster.jpg" width="864" height="1152" decoding="async" alt="Poster nghệ thuật AI Hồn núi rừng Bài 5" />
+                </picture>
+              </div>
+              <div class="specimen-body">
+                <h3>AI Tạo sinh Hỗ trợ Sáng tạo Nội dung Số</h3>
+                <p>Ấn phẩm đa phương tiện <em>“Hồn núi rừng trong thơ ca DTTS”</em> kết hợp tranh minh họa AI, tiểu luận và thuyết minh Audio.</p>
+                <a href="projects.html#task-5" class="specimen-link" data-transition>Đọc bài 05 →</a>
+              </div>
+            </article>
+
+            <article class="specimen-card" data-slide-index="5">
+              <div class="specimen-top">
+                <span>Bài 06 · Mục 6.4 · Liêm chính học thuật</span>
+                <strong>Specimen 06</strong>
+              </div>
+              <div class="specimen-matrix">
+                <span class="specimen-matrix-label">Tuyên ngôn Học thuật · UNESCO &amp; EU AI Act</span>
+                <h4>7-P Ethical AI Framework</h4>
+                <ul>
+                  <li><strong>01–02:</strong> Minh bạch khai báo &amp; Kiểm chứng sơ cấp 100%.</li>
+                  <li><strong>03–04:</strong> Giữ chủ quyền giọng văn &amp; An toàn dữ liệu.</li>
+                  <li><strong>05–07:</strong> Kháng thiên kiến, Liêm chính &amp; Bảo vệ đọc sâu.</li>
+                </ul>
+              </div>
+              <div class="specimen-body">
+                <h3>Sử dụng AI Có trách nhiệm trong Nghiên cứu</h3>
+                <p>Bộ 7 nguyên tắc cá nhân (7-P Framework), liên kết khung UNESCO/EU AI Act và giải pháp cho 4 thách thức đạo đức.</p>
+                <a href="projects.html#task-6" class="specimen-link" data-transition>Đọc bài 06 →</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         HỒI 5: DEEP INDIGO COLOPHON SHEET (MỤC VI)
+         ================================================================ -->
+    <section class="sheet-section" id="act-4">
+      <div class="paper-sheet colophon-sheet">
+        <div class="colophon-grid">
+          <div>
+            <span class="colophon-kicker">Hồi IV · Colophon &amp; Lưu trữ Hồ sơ (Mục VI)</span>
+            <h2>Hồ sơ PDF &amp; Trang Tổng kết Đánh giá</h2>
+            <p>
+              Theo yêu cầu mục VI, Portfolio hỗ trợ xem trực tuyến qua URL và xuất toàn bộ nội dung 3 trang thành bản PDF A4 phục vụ lưu trữ và chấm điểm.
+            </p>
+          </div>
+          <div class="colophon-actions">
+            <a href="projects.html" class="btn btn-paper" data-transition data-magnetic>Vào Trang Dự án →</a>
+            <a href="reflection.html" class="btn btn-paper-outline" data-transition>Đọc Trang Tổng kết</a>
+          </div>
+          <div class="archive-seal" id="archive-seal" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs>
+                <path id="sealCircle" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
+              </defs>
+              <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.55" />
+              <circle cx="60" cy="60" r="28" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.55" />
+              <text font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="7.4" fill="currentColor" letter-spacing="2.2">
+                <textPath href="#sealCircle" startOffset="0%">PORTFOLIO MAI ANH THƯ · FOLIO 02 · 2026 · </textPath>
+              </text>
+              <text x="60" y="65" text-anchor="middle" font-family="'Coiny', 'Noto Serif', sans-serif" font-size="16" fill="#FFFFFF">AT</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Digital Portfolio (Folio 02) — Mai Anh Thư (MSV: 26032827)</strong>
+        <p class="footer-meta">Lớp K71-VH.B · Ngành Văn học · Học phần Nhập môn Công nghệ số &amp; Ứng dụng AI</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html" data-transition>Giới thiệu</a>
+        <a href="projects.html" data-transition>Dự án (6 Bài)</a>
+        <a href="reflection.html" data-transition>Tổng kết</a>
+        <a href="assets/docs/Portfolio_Mai_Anh_Thu_26032827.pdf" target="_blank" rel="noopener">Tải PDF Hồ sơ</a>
+        <a href="print-portfolio.html" data-transition>Bản in A4 / PDF</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Start Menu Popup & Important Files Modal & Dock (Same interactive technique as v3) -->
+  <nav class="start-menu" id="start-menu" aria-label="Menu điều hướng nhanh">
+    <div class="start-menu-head">MAI ANH THƯ · K71-VH.B · MSV 26032827</div>
+    <div class="start-menu-list">
+      <a href="index.html#hero-stage">Màn hình Bìa Gingham<span>00</span></a>
+      <a href="index.html#act-2">Giới thiệu &amp; Thống kê<span>01</span></a>
+      <a href="index.html#act-3">Hành trình &amp; Mục tiêu<span>02</span></a>
+      <a href="projects.html">Trang Dự án (6 Bài tập)<span>03</span></a>
+      <a href="reflection.html">Trang Tổng kết<span>04</span></a>
+      <a href="assets/docs/Portfolio_Mai_Anh_Thu_26032827.pdf" target="_blank" rel="noopener">Tải PDF Hồ sơ ↗<span>PDF</span></a>
+      <a href="print-portfolio.html">Bản in A4 / Lưu PDF<span>A4</span></a>
+    </div>
+  </nav>
+
+  <div class="os-modal" id="files-modal" role="dialog" aria-modal="true" aria-labelledby="files-modal-title">
+    <div class="files-dialog">
+      <div class="files-bar">
+        <span id="files-modal-title">Kho Tư liệu &amp; Báo cáo Học thuật (MSV 26032827)</span>
+        <button class="btn btn-sm btn-paper" id="files-close" type="button" aria-label="Đóng cửa sổ tài liệu">Đóng ×</button>
+      </div>
+      <div class="files-list">
+        <a class="file-row" href="assets/docs/Portfolio_Mai_Anh_Thu_26032827.pdf" target="_blank" rel="noopener">
+          <div>Portfolio_Mai_Anh_Thu_26032827.pdf<small>Toàn văn Hồ sơ Digital Portfolio bản PDF</small></div>
+          <span>Mở PDF ↗</span>
+        </a>
+        <a class="file-row" href="assets/docs/Bao_cao_Tran_Thi_Viet_Trung.pdf" target="_blank" rel="noopener">
+          <div>Bao_cao_Tran_Thi_Viet_Trung.pdf<small>Bài 2 · 15 nguồn học thuật chuẩn Harvard</small></div>
+          <span>Mở PDF ↗</span>
+        </a>
+        <a class="file-row" href="assets/docs/bao-cao-prompt-engineering.html" target="_blank" rel="noopener">
+          <div>bao-cao-prompt-engineering.html<small>Bài 3 · Báo cáo thực nghiệm 3 cấp độ Prompt</small></div>
+          <span>Mở Web ↗</span>
+        </a>
+        <a class="file-row" href="assets/docs/Bao_cao_Dien_ngon_Phu_nu_Afghanistan.pdf" target="_blank" rel="noopener">
+          <div>Bao_cao_Dien_ngon_Phu_nu_Afghanistan.pdf<small>Bài 3 · Phân tích diễn ngôn báo chí VOV vs Thanh Niên</small></div>
+          <span>Mở PDF ↗</span>
+        </a>
+        <a class="file-row" href="print-portfolio.html">
+          <div>print-portfolio.html<small>Bản tổng hợp chuẩn A4 in ấn trực tiếp</small></div>
+          <span>Mở trang →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Phóng to hình minh họa">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Đóng">×</button>
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="" />
+      <p class="lightbox-caption" id="lightbox-cap"></p>
+    </div>
+  </div>
+
+  <div class="os-taskbar" id="os-taskbar" role="region" aria-label="Thanh công cụ nhanh Scrapbook">
+    <div class="taskbar-inner">
+      <div class="taskbar-left">
+        <button class="taskbar-btn" id="start-btn" type="button" aria-label="Mở menu nhanh" aria-expanded="false" aria-controls="start-menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+
+        <div class="taskbar-search-wrap">
+          <svg class="taskbar-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input class="taskbar-search" id="taskbar-search" type="search" placeholder="Tìm bài tập, kỹ năng..." aria-label="Tìm kiếm nhanh bài tập hoặc trang" autocomplete="off" />
+          <div class="search-results-pop" id="search-results" role="region" aria-label="Kết quả tìm kiếm nhanh"></div>
+        </div>
+
+        <button class="taskbar-btn" id="taskbar-files-btn" type="button" aria-label="Mở kho tài liệu PDF">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 012-2h5l2 2h7a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V6z"/></svg>
+        </button>
+        <a href="print-portfolio.html" class="taskbar-btn" aria-label="Mở bản in A4">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
+        </a>
+      </div>
+
+      <div class="taskbar-right">
+        <span class="taskbar-pct" id="taskbar-pct" aria-hidden="true">00%</span>
+        <div class="taskbar-clock" id="taskbar-clock">
+          <span id="clock-time">16:00</span>
+          <span id="clock-date">21/12/2026</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>

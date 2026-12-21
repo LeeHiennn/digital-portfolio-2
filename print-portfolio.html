@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Folio 02 · Hồ sơ Dự án Portfolio (PDF A4) — Mai Anh Thư (26032827)</title>
+  <meta name="description" content="Bản tổng hợp A4 in ấn và xuất PDF Digital Portfolio (Folio 02) môn Nhập môn Công nghệ số &amp; AI của Mai Anh Thư (MSV 26032827, K71-VH.B)." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/favicon-180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Coiny&family=JetBrains+Mono:wght@400;500;600;700&family=Lobster&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F0F0EC;
+      --paper-raised: #FFFFFF;
+      --surface-alt: #E5E8EE;
+      --ink: #1F1D1B;
+      --ink-2: #3F3B37;
+      --muted: #5C5750;
+      --accent: #A81E1A;
+      --cobalt: #1B4B91;
+      --rule: rgba(31, 29, 27, 0.14);
+      --rule-strong: rgba(31, 29, 27, 0.36);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    @page { size: A4 portrait; margin: 13mm 14mm 14mm 14mm; }
+    html { font-size: 13px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--surface-alt); line-height: 1.56; }
+    .sheet { max-width: 210mm; margin: 22px auto; background: #fff; padding: 15mm; box-shadow: 0 18px 45px rgba(18, 19, 22, 0.12); border: 1px solid var(--rule); }
+    .toolbar { position: fixed; top: 16px; right: 20px; z-index: 99; display: flex; gap: 8px; background: #121316; color: #F3F1EC; padding: 8px 12px; border-radius: 2px; font-size: 12px; align-items: center; }
+    .toolbar button, .toolbar a { background: var(--accent); color: #fff; border: none; padding: 6px 12px; border-radius: 2px; font-weight: 600; cursor: pointer; text-decoration: none; font-size: 12px; font-family: inherit; }
+    .toolbar a.back { background: transparent; border: 1px solid rgba(243, 241, 236, 0.35); color: #F3F1EC; }
+    .cover-header { border-bottom: 2px solid var(--ink); padding-bottom: 12px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+    .cover-kicker { font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; font-size: 10.5px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+    .cover-header h1 { font-family: 'Coiny', 'Noto Serif', serif; font-size: 23px; color: var(--cobalt); line-height: 1.18; }
+    .cover-date { text-align: right; font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; font-size: 10.5px; color: var(--muted); }
+    .meta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule-strong); padding: 9px 0; margin-bottom: 16px; font-size: 12px; }
+    .meta-grid strong { display: block; color: var(--ink); }
+    .meta-grid span { color: var(--muted); font-size: 10.5px; font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; text-transform: uppercase; }
+    h2.part { font-family: 'Be Vietnam Pro', sans-serif; font-weight: 800; font-size: 17px; color: var(--cobalt); border-left: 3px solid var(--accent); padding-left: 10px; margin: 18px 0 10px; }
+    h3.task { font-family: 'Be Vietnam Pro', sans-serif; font-weight: 800; font-size: 14px; color: var(--ink); margin: 14px 0 7px; padding: 5px 0; border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule); }
+    p { margin-bottom: 7px; color: var(--ink-2); }
+    ul { padding-left: 18px; margin-bottom: 8px; color: var(--ink-2); }
+    li { margin-bottom: 3px; }
+    table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 11.8px; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+    th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--rule-strong); color: var(--ink); font-weight: 700; }
+    td { padding: 6px 8px; border-bottom: 1px solid var(--rule); color: var(--ink-2); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    code { font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; font-size: 11.2px; background: var(--surface-alt); padding: 1px 4px; border-radius: 2px; color: var(--accent); }
+    .tree { background: #121316; color: #EAE8E3; padding: 10px 12px; border-radius: 2px; font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; font-size: 11.2px; white-space: pre; margin: 8px 0; }
+    .fig { margin: 8px 0 12px; border: 1px solid var(--rule); padding: 6px; background: var(--paper); break-inside: avoid; }
+    .fig picture { display: block; }
+    .fig img { width: 100%; height: auto; max-height: 255px; object-fit: contain; background: #fff; border: 1px solid var(--rule); }
+    .fig-cap { font-size: 10.8px; color: var(--muted); margin-top: 4px; text-align: center; }
+    .page-break { break-before: page; page-break-before: always; }
+    .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+    @media print {
+      body { background: #fff; }
+      .sheet { max-width: none; margin: 0; padding: 0; box-shadow: none; border: none; }
+      .toolbar { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="index.html" class="back">← Quay lại Web</a>
+    <button onclick="window.print()" type="button">Xuất / Lưu PDF (A4)</button>
+  </div>
+
+  <div class="sheet">
+    <div class="cover-header">
+      <div>
+        <div class="cover-kicker">Folio 02 · Hồ sơ Dự án Cá nhân · Digital Portfolio</div>
+        <h1>Nhập môn Công nghệ số &amp; Ứng dụng Trí tuệ nhân tạo</h1>
+      </div>
+      <div class="cover-date">
+        Ngày hoàn thiện: 20/12/2026<br />
+        Hình thức: Website + Bản lưu PDF
+      </div>
+    </div>
+
+    <div class="meta-grid">
+      <div><span>Sinh viên thực hiện</span><strong>Mai Anh Thư</strong></div>
+      <div><span>Mã sinh viên</span><strong>26032827</strong></div>
+      <div><span>Lớp học phần</span><strong>K71-VH.B</strong></div>
+      <div><span>Chuyên ngành</span><strong>Văn học</strong></div>
+    </div>
+
+    <h2 class="part">I. Trang Giới thiệu</h2>
+    <p><strong>Giới thiệu bản thân &amp; Sở thích:</strong> Tôi là Mai Anh Thư, sinh viên ngành Văn học (lớp K71-VH.B). Tôi yêu thích nghiên cứu lịch sử phê bình văn học Việt Nam và thơ ca các dân tộc thiểu số thời kỳ hiện đại, đồng thời quan tâm đến việc ứng dụng công cụ số để hệ thống hóa tri thức và phân tích diễn ngôn văn bản.</p>
+    <p><strong>Mục tiêu học tập &amp; Định hướng phát triển:</strong> Ngắn hạn là làm chủ các kỹ năng số nền tảng (quản lý tệp, tìm kiếm học thuật bằng toán tử nâng cao, viết Prompt đối chứng và làm việc nhóm trực tuyến). Dài hạn là vận dụng Nhân văn số (Digital Humanities) và AI có trách nhiệm vào khóa luận tốt nghiệp, hoạt động biên tập xuất bản và giảng dạy Ngữ văn.</p>
+    <p><strong>Mục tiêu của Portfolio:</strong> (1) Thể hiện toàn diện các kỹ năng số đã học thông qua sản phẩm thực chứng; (2) Lưu trữ tập trung báo cáo PDF, minh họa và sản phẩm đa phương tiện để dễ truy cập, đánh giá và chia sẻ.</p>
+
+    <h2 class="part">II. Trang Dự án — Hệ thống hóa 6 Bài tập Thành phần</h2>
+
+    <div class="avoid-break">
+      <h3 class="task">Bài 1 (Mục 1.4): Thao tác cơ bản với Tệp tin và Thư mục</h3>
+      <p><strong>Mục tiêu &amp; Quy trình:</strong> Tổ chức dữ liệu học tập theo mô hình <em>PARA + Phân cấp mã môn</em> (đánh số <code>00_</code> đến <code>99_</code>) kết hợp công thức đặt tên nhất quán <code>[MaMon]_[Bai]_[ChuDeKhongDau]_[YYYYMMDD]_v[PhienBan]_[TrangThai].[ext]</code> và chiến lược sao lưu <strong>3-2-1</strong> (SSD cá nhân + Google Drive/OneDrive). Thiết kế này bảo đảm <em>Single Source of Truth</em>, chống thất lạc và tương thích đa nền tảng.</p>
+      <div class="tree">D:\HocTap\K71-VHB_MaiAnhThu\
+├── 00_QuanLy_HocVu\
+├── 01_NMCNS_AI\ (01_BaiGiang_GiaoTrinh | 02_BaiTap_ThanhPhan\B1..B6 | 03_DuAn_Portfolio)
+├── 02_TaiLieu_VanHocDTTS\
+├── 03_DuAn_Nhom_K71VHB\
+└── 99_LuuTru_Archive\</div>
+      <div class="fig">
+        <picture>
+          <source type="image/webp" srcset="assets/images/task1-folder-explorer.webp" />
+          <img src="assets/images/task1-folder-explorer.png" width="1200" height="720" decoding="async" alt="Minh họa File Explorer Bài 1" />
+        </picture>
+        <div class="fig-cap">Hình 1.1: Ảnh chụp minh họa cây thư mục và quy tắc đặt tên tệp thực tế.</div>
+      </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <div class="avoid-break">
+      <h3 class="task">Bài 2 (Mục 2.4): Tìm kiếm và Đánh giá Thông tin Học thuật</h3>
+      <p><strong>Mục tiêu &amp; Chiến lược:</strong> Khai thác tài liệu chính thống cho đề tài <em>“Chân dung và đóng góp nghiên cứu phê bình văn học của PGS.TS Trần Thị Việt Trung”</em> bằng <strong>6 toán tử nâng cao</strong>: cụm từ chính xác (<code>"..."</code>), giới hạn tên miền (<code>site:sti.gov.vn</code>, <code>site:vass.gov.vn</code>), định dạng (<code>filetype:pdf</code>), hợp logic (<code>OR</code>), loại trừ nhiễu (<code>-facebook -tiktok</code>) và lọc tiêu đề (<code>intitle:</code>). Truy vấn tinh lọc giảm 99,7% nhiễu (từ ~18.400 xuống 48 kết quả).</p>
+      <div class="fig">
+        <picture>
+          <source type="image/webp" srcset="assets/images/task2-search-operators.webp" />
+          <img src="assets/images/task2-search-operators.png" width="1200" height="760" decoding="async" alt="Minh họa tìm kiếm nâng cao Bài 2" />
+        </picture>
+        <div class="fig-cap">Hình 2.1: Kết quả truy vấn kết hợp 6 toán tử nâng cao và thống kê lọc nguồn tin.</div>
+      </div>
+      <table>
+        <thead><tr><th>Nhóm nguồn (15 tài liệu chuẩn Harvard)</th><th>Xếp hạng</th><th>Đánh giá 5 tiêu chí &amp; Đối chiếu sơ cấp</th></tr></thead>
+        <tbody>
+          <tr><td>6 bài báo Tạp chí khoa học có phản biện (1992–2022) &amp; 3 chuyên khảo (2002, 2013, 2017) + 2 CSDL thư viện</td><td><strong>Hạng A</strong></td><td>Độ tin cậy rất cao nhờ ISSN/ISBN/DOI và phản biện học thuật; tra cứu PDF gốc giúp chuẩn hóa đúng tác giả (Hoàng Lê Anh Ly &amp; Vũ Minh Thu, 2022).</td></tr>
+          <tr><td>4 nguồn mở báo chí &amp; cổng thông tin chính thống (2017–2026)</td><td><strong>Hạng B+ / B-</strong></td><td>Bổ sung thông tin cập nhật về giải thưởng, tiểu sử (Art Times 2026, Báo Thái Nguyên 2025); cần đối chiếu chéo siêu dữ liệu.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Sản phẩm đính kèm:</strong> <code>Bao_cao_Tran_Thi_Viet_Trung.pdf</code> (15 tài liệu tham khảo chuẩn Harvard).</p>
+    </div>
+
+    <div class="avoid-break">
+      <h3 class="task">Bài 3 (Mục 3.4): Viết Prompt hiệu quả cho Các tác vụ Học tập</h3>
+      <p><strong>Mục tiêu &amp; Thực nghiệm đối chứng 3 cấp độ:</strong> So sánh trực tiếp <em>Cấp 1 (Naive)</em> → <em>Cấp 2 (Structured)</em> → <em>Cấp 3 (Engineered: Role + CoT + Negative Constraints)</em> trên ChatGPT-4o qua 3 tác vụ (Tóm tắt bài báo RAG, Giải thích Self-Attention theo Feynman 4 tầng, Thiết kế câu hỏi khảo thí bẫy tư duy) và bài tập phân tích diễn ngôn báo chí (<em>VOV.VN</em> vs <em>Thanh Niên</em> về sự kiện phụ nữ Afghanistan).</p>
+      <table>
+        <thead><tr><th>Cấp độ Prompt</th><th>Đặc điểm thiết kế</th><th>Cơ chế LLM &amp; Chất lượng đầu ra</th></tr></thead>
+        <tbody>
+          <tr><td>Cấp 1: Naive</td><td>Câu lệnh zero-shot ngắn, thiếu ngữ cảnh &amp; vai trò.</td><td>Văn xuôi chung chung, mất số liệu (89.7%, p &lt; 0.01) hoặc quá tải nhận thức.</td></tr>
+          <tr><td>Cấp 2: Structured</td><td>Có đối tượng, giới hạn từ, bố cục 3 phần / Thang Bloom.</td><td>Phục hồi được số liệu và cấu trúc rõ nhưng thiếu phản biện sâu.</td></tr>
+          <tr><td>Cấp 3: Engineered</td><td>Áp dụng khung <strong>C-R-E-A-T-E</strong>, <em>Persona Activation</em>, <em>CoT</em> và ràng buộc phủ định.</td><td><em>Attention Steering</em> thu hẹp phân phối xác suất, tạo bảng đối chiếu định lượng + phân tích Trade-offs và triệt tiêu ảo giác.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Sản phẩm đính kèm:</strong> <code>bao-cao-prompt-engineering.html / .pdf</code> và <code>Bao_cao_Dien_ngon_Phu_nu_Afghanistan.pdf</code>.</p>
+    </div>
+
+    <div class="page-break"></div>
+
+    <div class="avoid-break">
+      <h3 class="task">Bài 4 (Mục 4.4): Sử dụng Công cụ Hợp tác Trực tuyến cho Dự án Nhóm</h3>
+      <p><strong>Mục tiêu &amp; Quy trình tối ưu:</strong> Tổ chức dự án nhóm K71-VH.B (<em>“Số hóa &amp; Khảo cứu Văn học DTTS Việt Nam sau 1986”</em>) trên <strong>Notion Kanban + Google Drive + Google Docs</strong>. Tích hợp ma trận phân công <strong>RACI</strong>, 4 cột tiến độ có cổng <em>Phản biện chéo &amp; AI Check</em> (kiểm tra 100% trích dẫn sơ cấp bằng Suggesting &amp; Version History), tự động nhắc hạn 24h và họp Sprint 15 phút.</p>
+      <div class="fig">
+        <picture>
+          <source type="image/webp" srcset="assets/images/task4-kanban-board.webp" />
+          <img src="assets/images/task4-kanban-board.png" width="1200" height="660" decoding="async" alt="Minh họa bảng Kanban Bài 4" />
+        </picture>
+        <div class="fig-cap">Hình 4.1: Bảng quản lý tiến độ Notion Kanban tích hợp RACI và phản biện chéo.</div>
+      </div>
+    </div>
+
+    <div class="avoid-break">
+      <h3 class="task">Bài 5 (Mục 5.4): Sử dụng AI Tạo sinh Hỗ trợ Sáng tạo Nội dung Số</h3>
+      <p><strong>Sản phẩm hoàn thiện:</strong> Ấn phẩm đa phương tiện <em>“Hồn núi rừng trong thơ ca các dân tộc thiểu số Việt Nam hiện đại”</em> gồm tranh minh họa nghệ thuật AI, bài tiểu luận phê bình và bản đọc thuyết minh Audio (TTS Tiếng Việt). <strong>Quy trình 5 bước:</strong> (1) Lập dàn ý từ nghiên cứu Bài 2 → (2) Viết Prompt tạo tranh phong cảnh núi rừng Tây Bắc/Đông Bắc với bảng màu ngọc lục bảo – ngà ấm → (3) Biên tập tay giọng văn phê bình &amp; kiểm chứng tác giả Y Phương, Lò Ngân Sủn → (4) Tích hợp Web Speech TTS → (5) Kiểm duyệt văn hóa &amp; gắn nhãn minh bạch AI.</p>
+      <div class="fig">
+        <picture>
+          <source type="image/webp" srcset="assets/images/task5-ai-poetry-poster.webp" />
+          <img src="assets/images/task5-ai-poetry-poster.jpg" width="864" height="1152" decoding="async" alt="Poster nghệ thuật AI Bài 5" />
+        </picture>
+        <div class="fig-cap">Hình 5.1: Tranh minh họa chủ đề ấn phẩm văn học đa phương tiện (AI Image Generation).</div>
+      </div>
+    </div>
+
+    <div class="avoid-break">
+      <h3 class="task">Bài 6 (Mục 6.4): Sử dụng AI Có Trách nhiệm trong Học tập và Nghiên cứu</h3>
+      <p><strong>Bộ 7 Nguyên tắc Cá nhân (7-P Framework)</strong> liên kết với <em>UNESCO Recommendation on the Ethics of AI (2021)</em> và nguyên tắc minh bạch của <em>EU AI Act</em>:</p>
+      <ul>
+        <li><strong>1. Minh bạch (Transparency):</strong> Khai báo rõ công cụ và vai trò của AI trong phụ lục sản phẩm.</li>
+        <li><strong>2. Kiểm chứng sơ cấp (Primary Verification):</strong> Đối chiếu 100% nguồn gốc (DOI, ISBN, số trang) trước khi trích dẫn.</li>
+        <li><strong>3. Chủ quyền tư duy (Human Authorship):</strong> AI chỉ đối thoại phản biện; lập luận và cảm thụ văn học thuộc về tác giả.</li>
+        <li><strong>4. An toàn dữ liệu (Privacy Hygiene):</strong> Không đưa thông tin cá nhân nhạy cảm hay bản thảo mật lên AI công cộng.</li>
+        <li><strong>5. Kháng thiên kiến (Bias Mitigation):</strong> Cảnh giác trước thiên kiến văn hóa về văn học dân tộc thiểu số trong dữ liệu LLM.</li>
+        <li><strong>6. Liêm chính &amp; Bản quyền (Integrity):</strong> Không nộp nguyên văn đầu ra AI và không mô phỏng trái phép tác giả sống.</li>
+        <li><strong>7. Tiết chế &amp; Đọc sâu (Mindful Use):</strong> Đọc trọn vẹn tác phẩm gốc trước khi dùng AI hỗ trợ tổng hợp.</li>
+      </ul>
+    </div>
+
+    <h2 class="part">III. Trang Tổng kết và Đánh giá Bản thân</h2>
+    <p><strong>Trải nghiệm &amp; Điểm tâm đắc nhất:</strong> Hành trình xây dựng Portfolio giúp tôi chuyển hóa từ người dùng công nghệ cảm tính thành sinh viên Ngữ văn làm chủ quy trình số. Điểm tâm đắc nhất là sự liên kết chặt chẽ giữa tìm kiếm học thuật (Bài 2), kỹ thuật Prompt Engineering kiểm chứng được (Bài 3) và đạo đức AI (Bài 6).</p>
+    <p><strong>Thách thức đã vượt qua:</strong> Chuẩn hóa hàng chục tệp rời rạc theo một quy chuẩn thống nhất, kiểm chứng chéo dữ liệu PDF sơ cấp để loại bỏ sai sót siêu dữ liệu và cân bằng giữa tính thẩm mỹ văn chương với cấu trúc web khoa học.</p>
+    <p><strong>Định hướng áp dụng tương lai:</strong> Áp dụng toàn bộ hệ thống quản trị tri thức và AI có trách nhiệm vào <strong>Khóa luận tốt nghiệp ngành Văn học</strong>, hướng tới nghiên cứu Nhân văn số (Digital Humanities), biên tập xuất bản đa phương tiện và giảng dạy Ngữ văn hiện đại.</p>
+  </div>
+</body>
+</html>

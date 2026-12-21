@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Folio 02 · Trang Dự án (6 Bài tập) — Portfolio Mai Anh Thư</title>
+  <meta name="description" content="Tổng hợp 6 bài tập dự án Công nghệ số &amp; AI của Mai Anh Thư: quản lý thư mục, tìm kiếm học thuật, Prompt Engineering, Kanban, sáng tạo số và đạo đức AI." />
+  <meta name="theme-color" content="#689AD4" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="Folio 02 · Trang Dự án (6 Bài tập) — Portfolio Mai Anh Thư" />
+  <meta property="og:description" content="Tổng hợp 6 bài tập dự án Công nghệ số &amp; AI của Mai Anh Thư: quản lý thư mục, tìm kiếm học thuật, Prompt Engineering, Kanban, sáng tạo số và đạo đức AI." />
+  <meta property="og:image" content="https://YOUR-DOMAIN/assets/images/og-cover.jpg" />
+  <meta property="og:url" content="https://YOUR-DOMAIN/projects.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/favicon-180.png" />
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('has-gsap');
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Coiny&family=Dancing+Script:wght@700&family=JetBrains+Mono:wght@400;500;600;700&family=Lobster&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="page-curtain" aria-hidden="true">
+    <span class="curtain-half is-left"></span>
+    <span class="curtain-half is-right"></span>
+  </div>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <div class="custom-cursor" id="custom-cursor" aria-hidden="true">
+    <span class="custom-cursor-label" id="custom-cursor-label"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a href="index.html" class="brand" data-transition>
+        <span class="brand-mark" aria-hidden="true">02</span>
+        <span class="brand-text">
+          <span class="brand-title">Mai Anh Thư</span>
+          <span class="brand-sub">K71-VH.B · 26032827</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="index.html" data-transition>Giới thiệu</a>
+        <a href="projects.html" class="active" data-transition>Dự án (6 Bài)</a>
+        <a href="reflection.html" data-transition>Tổng kết</a>
+        <a href="assets/docs/Portfolio_Mai_Anh_Thu_26032827.pdf" class="nav-mobile-only" target="_blank" rel="noopener">Tải PDF Hồ sơ</a>
+        <a href="print-portfolio.html" class="nav-mobile-only" data-transition>Bản in A4</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline btn-sm" id="open-files-btn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 012-2h5l2 2h7a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V6z"/></svg>
+          Tài liệu PDF
+        </button>
+        <a href="print-portfolio.html" class="btn btn-primary btn-sm" data-transition data-magnetic>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v7H6v-7z"/></svg>
+          Bản in A4
+        </a>
+      </div>
+
+      <button class="mobile-toggle" type="button" aria-label="Mở menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="sheet-section">
+      <div class="paper-sheet">
+        <div class="projects-shell">
+      <aside class="projects-rail" aria-label="Mục lục và lọc 6 bài tập">
+        <div class="rail-head" aria-live="polite">
+          <span>Chuyên khảo</span>
+          <span>Chương <strong id="chapter-num">01</strong> / 06</span>
+        </div>
+        <div class="rail-wire" aria-hidden="true">
+          <div class="rail-wire-fill" id="rail-wire-fill"></div>
+        </div>
+        <div class="index-tabs" role="group" aria-label="Lọc bài tập">
+          <button class="index-tab active" data-filter="all" type="button" aria-pressed="true">Tất cả (6 Bài)</button>
+          <button class="index-tab" data-filter="task-1" type="button" aria-pressed="false">01 · Tệp &amp; Thư mục</button>
+          <button class="index-tab" data-filter="task-2" type="button" aria-pressed="false">02 · Tìm kiếm Học thuật</button>
+          <button class="index-tab" data-filter="task-3" type="button" aria-pressed="false">03 · Prompt Engineering</button>
+          <button class="index-tab" data-filter="task-4" type="button" aria-pressed="false">04 · Hợp tác Trực tuyến</button>
+          <button class="index-tab" data-filter="task-5" type="button" aria-pressed="false">05 · Sáng tạo AI</button>
+          <button class="index-tab" data-filter="task-6" type="button" aria-pressed="false">06 · AI Có trách nhiệm</button>
+        </div>
+      </aside>
+
+      <div class="projects-main">
+        <div class="section-header" data-scene="light">
+          <span class="kicker"><span>Trang Dự án · Hệ thống hóa 6 Nhiệm vụ Thành phần</span><span>Folio 02</span></span>
+          <h1 class="section-title">
+            <span class="reveal-mask"><span class="reveal-line" data-anim="hero-line">Các Bài tập Thực hành &amp; Minh chứng Sản phẩm</span></span>
+          </h1>
+          <p class="section-lead" data-anim="hero-fade">
+            Tổng hợp quá trình thực hiện, tư duy phương pháp và sản phẩm hoàn thiện cho từng học phần từ Chương 1 đến Chương 6. Nhấp vào bất kỳ ảnh minh họa nào để phóng to.
+          </p>
+        </div>
+
+        <!-- BÀI 1 -->
+        <article class="task-block" id="task-1" data-chapter="01" data-scene="light">
+          <div class="task-head">
+            <div>
+              <span class="task-meta">Bài 01 · Bài tập 1 của mục 1.4 · Máy tính &amp; Thiết bị ngoại vi</span>
+              <h2>
+                <span class="reveal-mask"><span class="reveal-line" data-anim="headline">Quản lý Tệp tin &amp; Cấu trúc Thư mục Khoa học</span></span>
+              </h2>
+            </div>
+            <span class="rubric-note">Tiêu chí 2 · Quản trị dữ liệu số</span>
+          </div>
+
+          <div class="goal-note" data-anim="fade">
+            <strong>Mục tiêu bài tập:</strong> Thiết kế hệ thống cây thư mục tối ưu và bộ quy tắc đặt tên tệp nhất quán, giải quyết triệt để tình trạng thất lạc tài liệu, xung đột phiên bản (<em>final_final_v2</em>) trong quá trình học đại học và nghiên cứu ngành Văn học.
+          </div>
+
+          <h3 class="sub-heading">1. Kiến trúc thư mục theo mô hình PARA + Phân cấp Mã môn</h3>
+          <p class="prose-measure">
+            Thay vì lưu tệp rời rạc trên Desktop hoặc thư mục Downloads, tôi áp dụng nguyên tắc phân tầng tối đa 3–4 cấp kết hợp đánh số thứ tự hai chữ số (<code>00_</code> đến <code>99_</code>) để ép hệ điều hành sắp xếp đúng theo dòng thời gian học tập, không phụ thuộc bảng chữ cái:
+          </p>
+
+          <div class="code-box" data-anim="fade"><span class="hl">D:\HocTap\K71-VHB_MaiAnhThu\</span>
+├── <span class="hl">00_QuanLy_HocVu\</span>          <span class="muted"># Thời khóa biểu, đề cương môn học, quy chế</span>
+├── <span class="hl">01_NMCNS_AI\</span>              <span class="muted"># Môn Nhập môn Công nghệ số &amp; Ứng dụng AI</span>
+│   ├── 01_BaiGiang_GiaoTrinh\
+│   ├── <span class="hl">02_BaiTap_ThanhPhan\</span>  <span class="muted"># B1_QuanLyTep ... B6_AICoTrachNhiem</span>
+│   └── 03_DuAn_Portfolio\    <span class="muted"># Mã nguồn website &amp; bản PDF nộp hồ sơ</span>
+├── <span class="hl">02_TaiLieu_VanHocDTTS\</span>    <span class="muted"># Nguồn sơ cấp, bài báo khoa học PDF (theo tác giả/năm)</span>
+├── <span class="hl">03_DuAn_Nhom_K71VHB\</span>      <span class="muted"># Đồng bộ trực tiếp với Google Drive nhóm</span>
+└── <span class="hl">99_LuuTru_Archive\</span>        <span class="muted"># Dữ liệu các học kỳ đã kết thúc (chỉ đọc)</span></div>
+
+          <h3 class="sub-heading">2. Quy tắc đặt tên tệp sáng tạo &amp; Lý do thiết kế</h3>
+          <div class="table-wrap">
+            <table class="booktabs">
+              <thead>
+                <tr>
+                  <th>Thành phần cấu trúc</th>
+                  <th>Quy ước chuẩn hóa</th>
+                  <th>Lý do tổ chức dữ liệu (Data Governance)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-anim="table-row">
+                  <td><code>[MaMon]</code></td>
+                  <td>Viết hoa, tối đa 6 ký tự (<code>NMCNS</code>, <code>VHVN</code>)</td>
+                  <td>Nhận diện ngay ngữ cảnh học phần ngay cả khi tệp bị tách khỏi thư mục gốc.</td>
+                </tr>
+                <tr data-anim="table-row">
+                  <td><code>[Bai]</code></td>
+                  <td><code>B1</code> → <code>B6</code> hoặc <code>TL</code> (Tài liệu)</td>
+                  <td>Sắp xếp tuyến tính theo tuần học và mục trong đề cương.</td>
+                </tr>
+                <tr data-anim="table-row">
+                  <td><code>[ChuDeKhongDau]</code></td>
+                  <td>PascalCase không dấu tiếng Việt</td>
+                  <td>Tương thích tuyệt đối trên Windows, macOS, Linux, Google Drive và URL web (tránh lỗi mã hóa <code>%20</code>).</td>
+                </tr>
+                <tr data-anim="table-row">
+                  <td><code>[YYYYMMDD]</code></td>
+                  <td>Định dạng ISO 8601 (VD: <code>20261213</code>)</td>
+                  <td>Bảo đảm sắp xếp theo thứ tự thời gian chính xác tuyệt đối khi liệt kê theo tên.</td>
+                </tr>
+                <tr data-anim="table-row">
+                  <td><code>v[X.Y]_[TrangThai]</code></td>
+                  <td><code>v0.1_draft</code>, <code>v0.2_review</code>, <code>v1.0_final</code></td>
+                  <td>Áp dụng nguyên tắc <em>Single Source of Truth</em> — phân biệt bản nháp, bản phản biện và bản nộp chính thức.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="prose-measure">
+            <strong>Chiến lược sao lưu 3-2-1:</strong> Toàn bộ dữ liệu được lưu trữ ở <strong>3 bản sao</strong> trên <strong>2 loại phương tiện</strong> (SSD máy tính cá nhân + lưu trữ đám mây), trong đó có <strong>1 bản ngoại vi</strong> (Google Drive/OneDrive đồng bộ tự động) nhằm phòng tránh rủi ro hỏng ổ cứng trước kỳ nộp bài.
+          </p>
+
+          <figure class="figure-card" data-anim="curtain" data-cursor="PHÓNG TO">
+            <div class="figure-media">
+              <picture>
+                <source type="image/webp" srcset="assets/images/task1-folder-explorer.webp" />
+                <img src="assets/images/task1-folder-explorer.png" width="1200" height="720" decoding="async" loading="lazy" alt="Ảnh chụp minh họa cây thư mục và quy tắc đặt tên tệp thực tế của Mai Anh Thư trên Windows File Explorer" />
+              </picture>
+            </div>
+            <figcaption class="figure-cap">
+              <span><strong>Hình 1.1:</strong> Minh họa cấu trúc thư mục <code>02_BaiTap_ThanhPhan</code> và hệ thống đặt tên tệp nhất quán.</span>
+              <span>Nhấp vào ảnh để phóng to</span>
+            </figcaption>
+          </figure>
+
+          <div class="naming-utility">
+            <span class="naming-utility-title">Tiện ích kiểm thử Quy tắc đặt tên tệp (Tương tác trực tiếp)</span>
+            <div class="tool-grid">
+              <input id="nc-course" type="text" value="NMCNS" placeholder="Mã môn (VD: NMCNS)" aria-label="Mã môn học" />
+              <select id="nc-task" aria-label="Chọn bài tập">
+                <option value="B1">Bài 1 (B1)</option>
+                <option value="B2">Bài 2 (B2)</option>
+                <option value="B3">Bài 3 (B3)</option>
+                <option value="B4">Bài 4 (B4)</option>
+                <option value="B5">Bài 5 (B5)</option>
+                <option value="B6">Bài 6 (B6)</option>
+              </select>
+              <input id="nc-topic" type="text" value="Bao cao Tran Thi Viet Trung" placeholder="Chủ đề tài liệu" aria-label="Chủ đề tài liệu" />
+              <select id="nc-status" aria-label="Chọn phiên bản và định dạng tệp">
+                <option value="v1.0_final.pdf">v1.0_final.pdf</option>
+                <option value="v0.2_review.docx">v0.2_review.docx</option>
+                <option value="v0.1_draft.docx">v0.1_draft.docx</option>
+              </select>
+            </div>
+            <div class="tool-output">
+              <span id="nc-preview">NMCNS_B1_BaocaoTranThiVietTrung_20261221_v1.0_final.pdf</span>
+              <button id="nc-copy" class="btn btn-paper btn-sm" type="button">Sao chép tên tệp</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- BÀI 2 -->
+        <article class="task-block" id="task-2" data-chapter="02" data-scene="light">
+          <div class="task-head">
+            <div>
+              <span class="task-meta">Bài 02 · Bài tập 2 của mục 2.4 · Khai thác dữ liệu &amp; thông tin</span>
+              <h2>
+                <span class="reveal-mask"><span class="reveal-line" data-anim="headline">Tìm kiếm Nâng cao &amp; Đánh giá Nguồn tin Học thuật</span></span>
+              </h2>
+            </div>
+            <span class="rubric-note">Tiêu chí 3 · Trên 4 toán tử &amp; chuẩn Harvard</span>
+          </div>
+
+          <div class="goal-note" data-anim="fade">
+            <strong>Mục tiêu bài tập:</strong> Vận dụng linh hoạt các toán tử tìm kiếm nâng cao để truy xuất tài liệu học thuật chính thống cho chuyên đề ngành Văn học: <em>“Chân dung và đóng góp nghiên cứu phê bình văn học của PGS.TS Trần Thị Việt Trung”</em>, sau đó thẩm định độ tin cậy của 15 nguồn theo 5 tiêu chí và trích dẫn chuẩn Harvard.
+          </div>
+
+          <h3 class="sub-heading">1. Chiến lược tìm kiếm linh hoạt với 6 toán tử nâng cao</h3>
+          <div class="table-wrap">
+            <table class="booktabs">
+              <thead>
+                <tr>
+                  <th>Toán tử sử dụng</th>
+                  <th>Cú pháp truy vấn mẫu</th>
+                  <th>Vai trò chiến lược trong lọc nhiễu</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-anim="table-row">
+                  <td><code>"..."</code> (Cụm từ chính xác)</td>
+                  <td><code>"Trần Thị Việt Trung" "văn học dân tộc thiểu số"</code></td>
+                  <td>Khóa chặt tên riêng nhà nghiên cứu và thuật ngữ chuyên ngành, loại bỏ kết quả rời rạc.</td>
+                </tr>
+                <tr data-anim="table-row">
+                  <td><code>site:</code> (Giới hạn tên miền)</td>
+                  <td><code>site:sti.gov.vn</code>, <code>site:vass.gov.vn</code>, <code>site:dlu.edu.vn</code></td>
+                  <td>Chỉ truy xuất từ Cục Thông tin KH&amp;CN Quốc gia, Viện Văn học (VASS) và thư viện đại học.</td>
+                </tr>
+                <tr data-anim="table-row">
+                  <td><code>filetype:</code> (Định dạng tệp)</td>
+                  <td><code>filetype:pdf "Trần Thị Việt Trung" "phê bình"</code></td>
+                  <td>Nhắm thẳng vào toàn văn bài báo khoa học, kỷ yếu và luận văn lưu dạng PDF.</td>
+                </tr>
+                <tr data-anim="table-row">
+                  <td><code>OR</code> (Hợp tập điều kiện)</td>
+                  <td><code>("phê bình văn học" OR "dân tộc thiểu số" OR "Thiếu Sơn")</code></td>
+                  <td>Mở rộng đồng thời hai hướng nghiên cứu trụ cột của tác giả trong một truy vấn.</td>
+                </tr>
+                <tr data-anim="table-row">
+                  <td><code>-</code> (Toán tử loại trừ)</td>
+                  <td><code>-facebook -tiktok -youtube</code></td>
+                  <td>Loại bỏ triệt để nội dung mạng xã hội thiếu kiểm chứng, giảm nhiễu ~99,7% (từ ~18.400 xuống 48 kết quả tinh lọc).</td>
+                </tr>
+                <tr data-anim="table-row">
+                  <td><code>intitle:</code> (Lọc tiêu đề)</td>
+                  <td><code>intitle:"Trần Thị Việt Trung"</code></td>
+                  <td>Tìm các bài viết chuyên sâu lấy tác giả làm đối tượng nghiên cứu trung tâm.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure class="figure-card" data-anim="curtain" data-cursor="PHÓNG TO">
+            <div class="figure-media">
+              <picture>
+                <source type="image/webp" srcset="assets/images/task2-search-operators.webp" />
+                <img src="assets/images/task2-search-operators.png" width="1200" height="760" decoding="async" loading="lazy" alt="Ảnh chụp kết quả tìm kiếm bằng 6 toán tử nâng cao về PGS.TS Trần Thị Việt Trung" />
+              </picture>
+            </div>
+            <figcaption class="figure-cap">
+              <span><strong>Hình 2.1:</strong> Minh họa truy vấn kết hợp 6 toán tử nâng cao giúp lọc ra 48 nguồn học thuật chính thống.</span>
+              <span>Nhấp vào ảnh để phóng to</span>
+            </figcaption>
+          </figure>
+
+          <h3 class="sub-heading">2. Thẩm định 15 nguồn tin theo 5 tiêu chí &amp; Phân tích kiểm chứng chéo</h3>
+          <p class="prose-measure">
+            Mỗi tài liệu được đánh giá theo 5 tiêu chí: <strong>Tác giả</strong>, <strong>Cơ quan xuất bản</strong>, <strong>Phương pháp nghiên cứu</strong>, <strong>Trích dẫn</strong> và <strong>Tính cập nhật</strong>. Tổng hợp từ 4 nhóm nguồn gồm 6 bài báo tạp chí chuyên ngành (1992–2022), 3 sách chuyên khảo (NXB ĐHQG Hà Nội, NXB ĐH Thái Nguyên), 2 CSDL/thư viện số và 4 nguồn mở báo chí chính thống:
+          </p>
+
+          <div class="table-wrap">
+            <table class="booktabs">
+              <thead>
+                <tr>
+                  <th>Nhóm nguồn (Số lượng)</th>
+                  <th>Ví dụ tiêu biểu đã kiểm chứng</th>
+                  <th>Xếp hạng</th>
+                  <th>Giá trị học thuật &amp; Kinh nghiệm đối chiếu</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-anim="table-row">
+                  <td>Tạp chí khoa học có phản biện (6 bài)</td>
+                  <td>Trần Thị Việt Trung (1992), <em>Tạp chí Văn học</em>; Hoàng Lê Anh Ly &amp; Vũ Minh Thu (2022), <em>Tạp chí KH ĐH Tây Nguyên</em> (DOI: 10.5281/zenodo.6975851)</td>
+                  <td><span class="rank-label rank-a">HẠNG A</span></td>
+                  <td>Có ISSN/DOI, quy trình phản biện chặt; tra cứu PDF gốc giúp chuẩn hóa chính xác tên tác giả và số trang.</td>
+                </tr>
+                <tr data-anim="table-row">
+                  <td>Sách chuyên khảo &amp; CSDL Thư viện (5 nguồn)</td>
+                  <td><em>Lịch sử phê bình văn học Việt Nam hiện đại</em> (NXB ĐHQGHN, 2002); <em>Nghiên cứu, phê bình về văn học DTTS</em> (2017, ISBN 978-604-915-453-9); Thư mục Viện Văn học – VASS (2016)</td>
+                  <td><span class="rank-label rank-a">HẠNG A</span></td>
+                  <td>Tư liệu nền tảng khẳng định đóng góp trụ cột về lịch sử phê bình 1900–1945 và văn học DTTS.</td>
+                </tr>
+                <tr data-anim="table-row">
+                  <td>Cổng thông tin tổ chức &amp; Báo chí chính thống (4 nguồn)</td>
+                  <td>Nguyễn Bích Thu (2017), <em>Tạp chí Cộng sản điện tử</em>; Cao Thị Hảo (2025), <em>Báo Thái Nguyên</em>; Trần Đăng Suyền (2026), <em>Art Times</em></td>
+                  <td><span class="rank-label rank-b">HẠNG B+ / B-</span></td>
+                  <td>Cung cấp thông tin tiểu sử và tác động xã hội mới nhất (đến 2026), đóng vai trò tham khảo bổ trợ, cần đối chiếu chéo siêu dữ liệu.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="doc-bar">
+            <a href="assets/docs/Bao_cao_Tran_Thi_Viet_Trung.pdf" class="btn btn-primary btn-sm" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+              Mở Toàn văn Báo cáo (15 nguồn Harvard · PDF)
+            </a>
+          </div>
+        </article>
+
+        <!-- BÀI 3 -->
+        <article class="task-block" id="task-3" data-chapter="03" data-scene="warm">
+          <div class="task-head">
+            <div>
+              <span class="task-meta">Bài 03 · Bài tập 2 của mục 3.4 · Tổng quan về Trí tuệ nhân tạo</span>
+              <h2>
+                <span class="reveal-mask"><span class="reveal-line" data-anim="headline">Viết Prompt Hiệu quả &amp; Thực nghiệm Đối chứng 3 Cấp độ</span></span>
+              </h2>
+            </div>
+            <span class="rubric-note">Tiêu chí 4 · Cơ chế LLM &amp; Khung C-R-E-A-T-E</span>
+          </div>
+
+          <div class="goal-note" data-anim="fade">
+            <strong>Mục tiêu bài tập:</strong> Chuẩn hóa quy trình thiết kế câu lệnh (<em>Prompt Engineering</em>) trên ChatGPT-4o và Gemini qua thực nghiệm đối chứng 3 cấp độ: <strong>Cấp 1 (Naive) → Cấp 2 (Structured) → Cấp 3 (Engineered)</strong>, kết hợp phân tích nguyên lý hoạt động của mô hình ngôn ngữ lớn (LLMs).
+          </div>
+
+          <h3 class="sub-heading">1. So sánh trực tiếp 3 cấp độ Prompt qua 3 tác vụ học tập thực tế</h3>
+          <div class="tab-container">
+            <div class="tab-bar" role="tablist" aria-label="So sánh 3 tác vụ prompt">
+              <button class="tab-btn active" id="p-tab-1-btn" data-tab="p-tab-1" type="button" role="tab" aria-controls="p-tab-1" aria-selected="true" tabindex="0">Tác vụ 1: Tóm tắt tài liệu học thuật (RAG)</button>
+              <button class="tab-btn" id="p-tab-2-btn" data-tab="p-tab-2" type="button" role="tab" aria-controls="p-tab-2" aria-selected="false" tabindex="-1">Tác vụ 2: Giải thích Self-Attention</button>
+              <button class="tab-btn" id="p-tab-3-btn" data-tab="p-tab-3" type="button" role="tab" aria-controls="p-tab-3" aria-selected="false" tabindex="-1">Tác vụ 3: Thiết kế đề ôn tập</button>
+            </div>
+
+            <div class="tab-panel active" id="p-tab-1" role="tabpanel" aria-labelledby="p-tab-1-btn" tabindex="0">
+              <div class="prompt-compare">
+                <div class="prompt-col">
+                  <h4>Cấp 1 · Naive Prompt</h4>
+                  <div class="prompt-text">"Tóm tắt bài viết sau: [Văn bản nguồn]"</div>
+                  <p class="prompt-note"><strong>Kết quả:</strong> Văn xuôi chung chung, đánh mất số liệu sống còn (độ chính xác 89.7%, p &lt; 0.01, độ trễ +420ms).</p>
+                </div>
+                <div class="prompt-col">
+                  <h4>Cấp 2 · Structured Prompt</h4>
+                  <div class="prompt-text">"Tóm tắt bài đọc học thuật trên cho sinh viên thành 3 phần: (1) Vấn đề, (2) Kết quả định lượng, (3) Hạn chế. Dưới 150 từ."</div>
+                  <p class="prompt-note"><strong>Kết quả:</strong> Phục hồi được số liệu chính và bố cục 3 phần rõ ràng, dễ đọc nhanh.</p>
+                </div>
+                <div class="prompt-col best">
+                  <h4>Cấp 3 · Engineered (Role + CoT + Schema)</h4>
+                  <div class="prompt-text">[ROLE] Peer Reviewer Y sinh. [TASK] CoT 3 bước: Trích xuất tuyên bố → Liệt kê minh chứng (p, %) → Đánh giá Trade-offs. [CONSTRAINT] Không suy diễn ngoài văn bản.</div>
+                  <p class="prompt-note"><strong>Đột phá:</strong> Xuất bảng đối chiếu 3 cột + TL;DR + phân tích điểm nghẽn độ trễ +420ms trong cấp cứu thời gian thực.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" id="p-tab-2" role="tabpanel" aria-labelledby="p-tab-2-btn" tabindex="0">
+              <div class="prompt-compare">
+                <div class="prompt-col">
+                  <h4>Cấp 1 · Naive Prompt</h4>
+                  <div class="prompt-text">"Giải thích cơ chế Self-Attention trong mạng Transformer là gì."</div>
+                  <p class="prompt-note"><strong>Kết quả:</strong> Định nghĩa hàn lâm khô cứng, gây quá tải nhận thức với người mới học.</p>
+                </div>
+                <div class="prompt-col">
+                  <h4>Cấp 2 · Structured (Feynman)</h4>
+                  <div class="prompt-text">"Giải thích Self-Attention cho sinh viên mới học AI bằng kỹ thuật Feynman: dùng 1 ẩn dụ đời thường cho Q-K-V; so sánh với RNN. Dưới 250 từ."</div>
+                  <p class="prompt-note"><strong>Kết quả:</strong> Trực quan, dễ hình dung cơ chế tìm kiếm Query–Key.</p>
+                </div>
+                <div class="prompt-col best">
+                  <h4>Cấp 3 · Multi-tier Pedagogical Framework</h4>
+                  <div class="prompt-text">[ROLE] Giáo sư Sư phạm Khoa học Dữ liệu. [FRAMEWORK] 4 tầng: (1) Ẩn dụ bàn tiệc cocktail, (2) Bản chất hình học Q-K-V, (3) Đối kháng RNN vs Transformer, (4) Quick Check.</div>
+                  <p class="prompt-note"><strong>Đột phá:</strong> Tạo thành bài giảng phân tầng hoàn chỉnh, tự kiểm tra mức độ thấu hiểu của người học.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" id="p-tab-3" role="tabpanel" aria-labelledby="p-tab-3-btn" tabindex="0">
+              <div class="prompt-compare">
+                <div class="prompt-col">
+                  <h4>Cấp 1 · Naive Prompt</h4>
+                  <div class="prompt-text">"Tạo cho tôi 5 câu hỏi ôn tập trắc nghiệm về Prompt Engineering."</div>
+                  <p class="prompt-note"><strong>Kết quả:</strong> Câu hỏi trí nhớ bề mặt ("Prompt là gì?"), đáp án nhiễu lộ liễu.</p>
+                </div>
+                <div class="prompt-col">
+                  <h4>Cấp 2 · Structured (Thang Bloom)</h4>
+                  <div class="prompt-text">"Tạo 4 câu trắc nghiệm theo 4 cấp độ Thang Bloom: Nhận biết, Thông hiểu, Vận dụng, Phân tích. Kèm giải thích ngắn."</div>
+                  <p class="prompt-note"><strong>Kết quả:</strong> Có phân cấp tư duy nhưng phương án sai chưa đủ tính đánh bẫy nhận thức.</p>
+                </div>
+                <div class="prompt-col best">
+                  <h4>Cấp 3 · Distractor Design</h4>
+                  <div class="prompt-text">[ROLE] Chuyên gia Khảo thí AI. [TASK] Tình huống xử lý sự cố RAG. [DISTRACTOR DESIGN] Phương án sai mô phỏng đúng ngộ nhận phổ biến + giải thích bẫy tư duy.</div>
+                  <p class="prompt-note"><strong>Đột phá:</strong> Biến đề thi thành học liệu tự học qua phân tích lỗi sai.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="sub-heading">2. Lý giải sâu sắc cơ chế LLM &amp; Khung C-R-E-A-T-E</h3>
+          <div class="editorial-two-col">
+            <div>
+              <h3>Cơ chế hoạt động đằng sau Prompt Nâng cao</h3>
+              <ul>
+                <li><strong>Attention Steering:</strong> Từ khóa cấu trúc (<code>[ROLE]</code>, <code>[TASK]</code>, <code>[CONSTRAINT]</code>) thu hẹp phân phối xác suất token tiếp theo vào vùng tri thức mục tiêu.</li>
+                <li><strong>Chain-of-Thought (CoT):</strong> Ép mô hình sinh các bước lập luận trung gian làm “bộ nhớ đệm tư duy” trước khi kết luận.</li>
+                <li><strong>Persona Activation:</strong> Kích hoạt cụm trọng số ngôn ngữ học thuật/sư phạm chuyên sâu.</li>
+                <li><strong>Negative Constraints:</strong> Ràng buộc phủ định (<em>“Không suy diễn ngoài văn bản”</em>) giúp giảm mạnh Ảo giác (Hallucination).</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Khung nguyên tắc C-R-E-A-T-E &amp; Ứng dụng Văn học</h3>
+              <ul>
+                <li><strong>C</strong>ontext (Ngữ cảnh) · <strong>R</strong>ole (Vai trò) · <strong>E</strong>xplicit Task (Nhiệm vụ rõ ràng).</li>
+                <li><strong>A</strong>udience &amp; Format (Đối tượng &amp; Định dạng) · <strong>T</strong>one &amp; Constraints (Giọng văn &amp; Ràng buộc) · <strong>E</strong>xamples (Few-shot).</li>
+                <li><strong>Mở rộng thực tế:</strong> Áp dụng Role Prompting để phân tích diễn ngôn và sắc thái tình cảm giữa báo <em>VOV.VN</em> và <em>Thanh Niên</em> về sự kiện phụ nữ Afghanistan (8/2024).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="doc-bar">
+            <a href="assets/docs/bao-cao-prompt-engineering.html" class="btn btn-primary btn-sm" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
+              Xem Báo cáo Prompt Engineering (HTML)
+            </a>
+            <a href="assets/docs/bao-cao-prompt-engineering.pdf" class="btn btn-outline btn-sm" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+              Tải Báo cáo Prompt (PDF)
+            </a>
+            <a href="assets/docs/Bao_cao_Dien_ngon_Phu_nu_Afghanistan.pdf" class="btn btn-outline btn-sm" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>
+              Mở Báo cáo Diễn ngôn Báo chí (PDF)
+            </a>
+          </div>
+        </article>
+
+        <!-- BÀI 4 -->
+        <article class="task-block" id="task-4" data-chapter="04" data-scene="light">
+          <div class="task-head">
+            <div>
+              <span class="task-meta">Bài 04 · Bài tập 3 của mục 4.4 · Giao tiếp &amp; Hợp tác trong môi trường số</span>
+              <h2>
+                <span class="reveal-mask"><span class="reveal-line" data-anim="headline">Quản lý Dự án Nhóm &amp; Phối hợp Trực tuyến</span></span>
+              </h2>
+            </div>
+            <span class="rubric-note">Tiêu chí 5 · Kanban, RACI &amp; Phản biện chéo</span>
+          </div>
+
+          <div class="goal-note" data-anim="fade">
+            <strong>Mục tiêu bài tập:</strong> Ứng dụng bộ công cụ hợp tác trực tuyến (<strong>Notion Kanban + Google Drive + Google Docs</strong>) để lập kế hoạch, phân công minh bạch và tối ưu hóa quy trình làm việc cho dự án nhóm K71-VH.B: <em>“Số hóa &amp; Khảo cứu Văn học Dân tộc thiểu số Việt Nam sau 1986”</em>.
+          </div>
+
+          <figure class="figure-card" data-anim="curtain" data-cursor="PHÓNG TO">
+            <div class="figure-media">
+              <picture>
+                <source type="image/webp" srcset="assets/images/task4-kanban-board.webp" />
+                <img src="assets/images/task4-kanban-board.png" width="1200" height="660" decoding="async" loading="lazy" alt="Ảnh chụp minh họa bảng Notion/Trello Kanban quản lý dự án nhóm 4 thành viên của Mai Anh Thư" />
+              </picture>
+            </div>
+            <figcaption class="figure-cap">
+              <span><strong>Hình 4.1:</strong> Bảng quản lý tiến độ 4 trạng thái tích hợp phân công RACI và phản biện chéo (Peer Review).</span>
+              <span>Nhấp vào ảnh để phóng to</span>
+            </figcaption>
+          </figure>
+
+          <h3 class="sub-heading">Tính năng nâng cao &amp; Chiến lược tối ưu quy trình nhóm</h3>
+          <div class="ruled-cols-3">
+            <div class="ruled-col" data-anim="fade">
+              <h3>1. Ma trận RACI chống chồng chéo</h3>
+              <p>Mỗi thẻ việc gắn rõ người thực hiện chính (<strong>R</strong>), người phê duyệt cuối (<strong>A</strong> — Mai Anh Thư), người tham vấn (<strong>C</strong>) và người nhận thông báo (<strong>I</strong>), loại bỏ tâm lý ỷ lại trong nhóm 4 người.</p>
+            </div>
+            <div class="ruled-col" data-anim="fade">
+              <h3>2. Cổng Phản biện chéo &amp; AI Check</h3>
+              <p>Mọi sản phẩm ở cột <em>Đang thực hiện</em> bắt buộc qua cột <em>Phản biện chéo</em>: thành viên khác kiểm tra 100% nguồn trích dẫn sơ cấp trên Google Docs bằng chế độ <em>Suggesting</em> &amp; <em>Version History</em> trước khi chốt.</p>
+            </div>
+            <div class="ruled-col" data-anim="fade">
+              <h3>3. Tự động hóa &amp; Đồng bộ bất đồng bộ</h3>
+              <p>Thiết lập nhắc hạn tự động trước 24 giờ, chuẩn hóa nhận xét theo mẫu <code>[Mục] - [Vấn đề] - [Đề xuất]</code> và họp tổng kết Sprint 15 phút cuối tuần, giảm 50% thời gian họp lan man.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- BÀI 5: DARK EXHIBITION -->
+        <article class="task-block task-exhibition" id="task-5" data-chapter="05" data-scene="dark">
+          <canvas class="fireflies-canvas" id="fireflies-canvas" aria-hidden="true"></canvas>
+          <div class="task-head">
+            <div>
+              <span class="task-meta">Bài 05 · Bài tập 2 của mục 5.4 · Triển lãm Sáng tạo Nội dung Số</span>
+              <h2>
+                <span class="reveal-mask"><span class="reveal-line" data-anim="headline">Ấn phẩm Đa phương tiện với AI Tạo sinh</span></span>
+              </h2>
+            </div>
+            <span class="rubric-note">Tiêu chí 6 · Sản phẩm hoàn thiện &amp; Quy trình 5 bước</span>
+          </div>
+
+          <div class="goal-note" data-anim="fade">
+            <strong>Mục tiêu bài tập:</strong> Phối hợp đa công cụ AI tạo sinh để sản xuất ấn phẩm truyền thông văn học hoàn thiện: <em>“Hồn núi rừng trong thơ ca các dân tộc thiểu số Việt Nam hiện đại”</em> (kết nối trực tiếp với mạch nghiên cứu của Bài 2), đồng thời giữ vai trò biên tập viên kiểm soát thẩm mỹ và độ chính xác văn hóa.
+          </div>
+
+          <div class="magazine-feature">
+            <div class="paspartout-wrap">
+              <div class="paspartout">
+                <figure class="figure-card" data-anim="curtain" data-cursor="PHÓNG TO">
+                  <div class="figure-media">
+                    <picture>
+                      <source type="image/webp" srcset="assets/images/task5-ai-poetry-poster.webp" />
+                      <img src="assets/images/task5-ai-poetry-poster.jpg" width="864" height="1152" decoding="async" loading="lazy" alt="Poster minh họa nghệ thuật AI cho ấn phẩm Hồn núi rừng trong thơ ca dân tộc thiểu số Việt Nam" data-anim="exhibition-zoom" />
+                    </picture>
+                  </div>
+                  <figcaption class="figure-cap">
+                    <span><strong>Hình 5.1:</strong> Tranh minh họa chủ đề ấn phẩm (AI Image Generation, tỷ lệ 3:4).</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="essay-feature">
+              <span class="task-meta">Sản phẩm nội dung số hoàn thiện</span>
+              <h3>Hồn núi rừng trong thơ ca các dân tộc thiểu số hiện đại</h3>
+              <p id="podcast-script" class="prose-measure drop-cap">
+                Từ những vần thơ mộc mạc mà kiêu hãnh của Y Phương, Lò Ngân Sủn đến các cây bút thế hệ mới, thơ ca các dân tộc thiểu số Việt Nam không chỉ là tiếng vọng của đá núi, hoa mận trắng và ruộng bậc thang trong sương sớm. Dưới góc nhìn phê bình văn học hiện đại mà PGS.TS Trần Thị Việt Trung dày công khảo cứu, đó là nơi bản sắc văn hóa cộng đồng hòa quyện cùng khát vọng đối thoại với thời đại số — giữ nguyên cốt cách “người đồng mình” nhưng mở ra chân trời thẩm mỹ phổ quát.
+              </p>
+              <blockquote class="pull-quote" data-anim="fade">
+                “Khi câu chữ gặp ánh sáng công nghệ, văn chương miền núi không bị hòa tan — trái lại, được chắp cánh để lan tỏa sâu rộng hơn tới độc giả trẻ.”
+              </blockquote>
+
+              <div class="audio-bar" id="audio-bar">
+                <div class="audio-title-row">
+                  <svg class="audio-wave" viewBox="0 0 28 16" aria-hidden="true">
+                    <rect x="1" y="2" width="3" height="12" fill="currentColor" />
+                    <rect x="7" y="0" width="3" height="16" fill="currentColor" />
+                    <rect x="13" y="3" width="3" height="10" fill="currentColor" />
+                    <rect x="19" y="1" width="3" height="14" fill="currentColor" />
+                    <rect x="25" y="4" width="3" height="8" fill="currentColor" />
+                  </svg>
+                  <div class="audio-info">
+                    <strong>Bản đọc Podcast · Thuyết minh ấn phẩm</strong>
+                    <span id="speak-status">Sẵn sàng phát bằng công nghệ tổng hợp giọng nói (TTS Tiếng Việt)</span>
+                  </div>
+                </div>
+                <div class="audio-controls">
+                  <button id="speak-btn" class="btn btn-primary btn-sm" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    Nghe thuyết minh
+                  </button>
+                  <button id="stop-speak-btn" class="btn btn-outline btn-sm" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12"/></svg>
+                    Dừng
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="sub-heading">Quy trình sản xuất 5 bước &amp; Phối hợp công cụ AI</h3>
+          <div class="table-wrap">
+            <table class="booktabs">
+              <thead>
+                <tr>
+                  <th>Bước sản xuất</th>
+                  <th>Công cụ sử dụng</th>
+                  <th>Vai trò của sinh viên (Human-in-the-loop)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-anim="table-row">
+                  <td><strong>1. Nghiên cứu &amp; Lập dàn ý</strong></td>
+                  <td>Gemini + Tài liệu Bài 2</td>
+                  <td>Chọn lọc luận điểm từ chuyên khảo PGS.TS Trần Thị Việt Trung, xác định thông điệp cốt lõi cho độc giả trẻ.</td>
+                </tr>
+                <tr data-anim="table-row">
+                  <td><strong>2. Tạo minh họa nghệ thuật</strong></td>
+                  <td>AI Image Generator</td>
+                  <td>Viết Prompt mô tả chi tiết: <em>“misty northern Vietnamese terraced mountains at dawn, bamboo, plum blossoms, vintage poetry notebook with ink turning into fireflies, emerald &amp; warm ivory”</em>, loại bỏ chữ lỗi.</td>
+                </tr>
+                <tr data-anim="table-row">
+                  <td><strong>3. Biên tập văn bản tiểu luận</strong></td>
+                  <td>ChatGPT-4o + Biên tập tay</td>
+                  <td>Viết lại câu văn mang giọng điệu phê bình văn học tự nhiên, kiểm chứng lại tên tác giả Y Phương, Lò Ngân Sủn.</td>
+                </tr>
+                <tr data-anim="table-row">
+                  <td><strong>4. Tích hợp âm thanh &amp; Web</strong></td>
+                  <td>Web Speech TTS + HTML5/CSS</td>
+                  <td>Đóng gói ấn phẩm thành bố cục tạp chí tương tác kết hợp tranh minh họa và trình phát thuyết minh ngay trên trình duyệt.</td>
+                </tr>
+                <tr data-anim="table-row">
+                  <td><strong>5. Kiểm duyệt văn hóa &amp; Bản quyền</strong></td>
+                  <td>Tự đánh giá theo Bài 6</td>
+                  <td>Đảm bảo hình ảnh tôn trọng bản sắc miền núi, không rập khuôn (stereotype), ghi rõ thành phần có AI hỗ trợ.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- BÀI 6 -->
+        <article class="task-block" id="task-6" data-chapter="06" data-scene="light">
+          <div class="task-head">
+            <div>
+              <span class="task-meta">Bài 06 · Bài tập 4 của mục 6.4 · An toàn &amp; Liêm chính học thuật</span>
+              <h2>
+                <span class="reveal-mask"><span class="reveal-line" data-anim="headline">Bộ Nguyên tắc Cá nhân về Sử dụng AI Có Trách nhiệm</span></span>
+              </h2>
+            </div>
+            <span class="rubric-note">Tiêu chí 7 · Tư duy phản biện &amp; Giải pháp đạo đức</span>
+          </div>
+
+          <div class="goal-note" data-anim="fade">
+            <strong>Mục tiêu bài tập:</strong> Xây dựng bộ <strong>7 nguyên tắc cá nhân (7-P Framework)</strong> về sử dụng AI có trách nhiệm trong học tập và nghiên cứu Ngữ văn, đối chiếu với <em>Khuyến nghị Đạo đức AI của UNESCO (2021)</em>, nguyên tắc minh bạch của <em>EU AI Act</em> và quy chế liêm chính học thuật đại học.
+          </div>
+
+          <h3 class="sub-heading">1. Bộ 7 Nguyên tắc Cá nhân (7-P Framework)</h3>
+          <div class="manifesto-list">
+            <div class="manifesto-item" data-anim="manifesto-row">
+              <span class="manifesto-num">01</span>
+              <div class="manifesto-title">Minh bạch &amp; Khai báo trung thực<small>Transparency</small></div>
+              <p class="manifesto-desc">Luôn ghi chú rõ công cụ AI, mục đích sử dụng (gợi ý dàn ý, kiểm tra ngữ pháp, tạo ảnh minh họa) ở phần phụ lục hoặc chú thích sản phẩm học thuật.</p>
+            </div>
+            <div class="manifesto-item" data-anim="manifesto-row">
+              <span class="manifesto-num">02</span>
+              <div class="manifesto-title">Kiểm chứng tài liệu sơ cấp 100%<small>Primary Verification</small></div>
+              <p class="manifesto-desc">Không bao giờ trích dẫn số trang, DOI, ISBN hay nhận định phê bình do AI sinh ra nếu chưa đối chiếu trực tiếp với văn bản gốc hoặc CSDL uy tín.</p>
+            </div>
+            <div class="manifesto-item" data-anim="manifesto-row">
+              <span class="manifesto-num">03</span>
+              <div class="manifesto-title">Giữ chủ quyền tư duy &amp; giọng văn<small>Human Authorship</small></div>
+              <p class="manifesto-desc">AI đóng vai trò đối thoại phản biện; toàn bộ cảm thụ thẩm mỹ, lập luận văn học và câu chữ cuối cùng phải xuất phát từ suy nghĩ của bản thân.</p>
+            </div>
+            <div class="manifesto-item" data-anim="manifesto-row">
+              <span class="manifesto-num">04</span>
+              <div class="manifesto-title">An toàn dữ liệu &amp; Quyền riêng tư<small>Privacy Hygiene</small></div>
+              <p class="manifesto-desc">Không tải lên các công cụ AI công cộng dữ liệu cá nhân nhạy cảm (CCCD, bảng điểm, đề thi nội bộ) hoặc bản thảo nghiên cứu chưa công bố của người khác.</p>
+            </div>
+            <div class="manifesto-item" data-anim="manifesto-row">
+              <span class="manifesto-num">05</span>
+              <div class="manifesto-title">Nhận diện &amp; Kháng thiên kiến văn hóa<small>Bias Mitigation</small></div>
+              <p class="manifesto-desc">Cảnh giác trước thiên kiến phương Tây hoặc cách nhìn đơn giản hóa về văn hóa các dân tộc thiểu số trong dữ liệu huấn luyện của LLM.</p>
+            </div>
+            <div class="manifesto-item" data-anim="manifesto-row">
+              <span class="manifesto-num">06</span>
+              <div class="manifesto-title">Tôn trọng bản quyền &amp; Liêm chính<small>Academic Integrity</small></div>
+              <p class="manifesto-desc">Không sao chép nguyên văn đầu ra AI để nộp như bài tự viết; không dùng AI tạo sinh mô phỏng trái phép phong cách nghệ sĩ hoặc tác giả đang sống.</p>
+            </div>
+            <div class="manifesto-item" data-anim="manifesto-row">
+              <span class="manifesto-num">07</span>
+              <div class="manifesto-title">Tiết chế &amp; Bảo vệ năng lực đọc sâu<small>Mindful Use</small></div>
+              <p class="manifesto-desc">Ưu tiên tự đọc tác phẩm văn học trọn vẹn trước khi hỏi AI tóm tắt, tránh lệ thuộc công nghệ làm suy giảm năng lực đọc sâu (<em>deep reading</em>).</p>
+            </div>
+          </div>
+
+          <h3 class="sub-heading">2. Phân tích phản biện Thách thức Đạo đức &amp; Giải pháp Thực thi</h3>
+          <div class="table-wrap">
+            <table class="booktabs">
+              <thead>
+                <tr>
+                  <th>Thách thức đạo đức AI</th>
+                  <th>Hệ lụy trong nghiên cứu Văn học</th>
+                  <th>Liên kết khung chính sách</th>
+                  <th>Giải pháp thực thi cụ thể</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-anim="table-row">
+                  <td><strong>Ảo giác trích dẫn (Hallucination)</strong></td>
+                  <td>AI tự bịa tên bài báo, số trang hoặc câu thơ không có thật.</td>
+                  <td>Chuẩn liêm chính học thuật &amp; UNESCO (Độ tin cậy/An toàn)</td>
+                  <td>Áp dụng ràng buộc phủ định trong Prompt + kiểm tra chéo DOI/ISBN/thư viện số trước khi đưa vào danh mục Harvard.</td>
+                </tr>
+                <tr data-anim="table-row">
+                  <td><strong>Đồng hóa văn phong &amp; Xói mòn tư duy</strong></td>
+                  <td>Bài bình văn học trở nên sáo rỗng, mất cá tính sáng tạo của người viết.</td>
+                  <td>UNESCO (Giám sát của con người &amp; Quyền tự quyết)</td>
+                  <td>Chỉ dùng AI ở khâu phản biện ngược (Devil's Advocate) và sửa lỗi diễn đạt; tự viết toàn bộ đoạn phân tích thi pháp.</td>
+                </tr>
+                <tr data-anim="table-row">
+                  <td><strong>Thiên kiến dữ liệu (Cultural Bias)</strong></td>
+                  <td>Diễn giải sai đặc trưng ngữ nghĩa tiếng dân tộc hoặc bối cảnh lịch sử Việt Nam.</td>
+                  <td>UNESCO (Công bằng &amp; Không phân biệt đối xử)</td>
+                  <td>Cung cấp ngữ cảnh văn bản gốc đầy đủ trong Prompt (RAG/Context grounding) và đối chiếu chuyên khảo chuyên ngành.</td>
+                </tr>
+                <tr data-anim="table-row">
+                  <td><strong>Mơ hồ bản quyền nội dung tạo sinh</strong></td>
+                  <td>Khó phân định ranh giới đóng góp khi dùng AI tạo ảnh/văn bản.</td>
+                  <td>EU AI Act (Nghĩa vụ minh bạch nội dung AI)</td>
+                  <td>Ghi nhãn minh bạch sản phẩm có AI hỗ trợ (như Hình 5.1 và Audio TTS ở Bài 5) và lưu nhật ký Prompt đối chứng.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Phóng to hình minh họa">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Đóng">×</button>
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="" />
+      <p class="lightbox-caption" id="lightbox-cap"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Digital Portfolio (Folio 02) — Mai Anh Thư (MSV: 26032827)</strong>
+        <p class="footer-meta">Lớp K71-VH.B · Ngành Văn học · Học phần Nhập môn Công nghệ số &amp; Ứng dụng AI</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html" data-transition>Giới thiệu</a>
+        <a href="projects.html" data-transition>Dự án (6 Bài)</a>
+        <a href="reflection.html" data-transition>Tổng kết</a>
+        <a href="assets/docs/Portfolio_Mai_Anh_Thu_26032827.pdf" target="_blank" rel="noopener">Tải PDF Hồ sơ</a>
+        <a href="print-portfolio.html" data-transition>Bản in A4 / PDF</a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="start-menu" id="start-menu" aria-label="Menu điều hướng nhanh">
+    <div class="start-menu-head">MAI ANH THƯ · K71-VH.B · MSV 26032827</div>
+    <div class="start-menu-list">
+      <a href="index.html">Màn hình Bìa Gingham<span>00</span></a>
+      <a href="index.html#act-2">Giới thiệu &amp; Thống kê<span>01</span></a>
+      <a href="projects.html">Trang Dự án (6 Bài tập)<span>02</span></a>
+      <a href="reflection.html">Trang Tổng kết<span>03</span></a>
+      <a href="assets/docs/Portfolio_Mai_Anh_Thu_26032827.pdf" target="_blank" rel="noopener">Tải PDF Hồ sơ ↗<span>PDF</span></a>
+      <a href="print-portfolio.html">Bản in A4 / Lưu PDF<span>A4</span></a>
+    </div>
+  </nav>
+
+  <div class="os-modal" id="files-modal" role="dialog" aria-modal="true" aria-labelledby="files-modal-title">
+    <div class="files-dialog">
+      <div class="files-bar">
+        <span id="files-modal-title">Kho Tư liệu &amp; Báo cáo Học thuật (MSV 26032827)</span>
+        <button class="btn btn-sm btn-paper" id="files-close" type="button" aria-label="Đóng cửa sổ tài liệu">Đóng ×</button>
+      </div>
+      <div class="files-list">
+        <a class="file-row" href="assets/docs/Portfolio_Mai_Anh_Thu_26032827.pdf" target="_blank" rel="noopener">
+          <div>Portfolio_Mai_Anh_Thu_26032827.pdf<small>Toàn văn Hồ sơ Digital Portfolio bản PDF</small></div>
+          <span>Mở PDF ↗</span>
+        </a>
+        <a class="file-row" href="assets/docs/Bao_cao_Tran_Thi_Viet_Trung.pdf" target="_blank" rel="noopener">
+          <div>Bao_cao_Tran_Thi_Viet_Trung.pdf<small>Bài 2 · 15 nguồn học thuật chuẩn Harvard</small></div>
+          <span>Mở PDF ↗</span>
+        </a>
+        <a class="file-row" href="assets/docs/bao-cao-prompt-engineering.html" target="_blank" rel="noopener">
+          <div>bao-cao-prompt-engineering.html<small>Bài 3 · Báo cáo thực nghiệm 3 cấp độ Prompt</small></div>
+          <span>Mở Web ↗</span>
+        </a>
+        <a class="file-row" href="assets/docs/Bao_cao_Dien_ngon_Phu_nu_Afghanistan.pdf" target="_blank" rel="noopener">
+          <div>Bao_cao_Dien_ngon_Phu_nu_Afghanistan.pdf<small>Bài 3 · Phân tích diễn ngôn báo chí VOV vs Thanh Niên</small></div>
+          <span>Mở PDF ↗</span>
+        </a>
+        <a class="file-row" href="print-portfolio.html">
+          <div>print-portfolio.html<small>Bản tổng hợp chuẩn A4 in ấn trực tiếp</small></div>
+          <span>Mở trang →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="os-taskbar" id="os-taskbar" role="region" aria-label="Thanh công cụ nhanh Scrapbook">
+    <div class="taskbar-inner">
+      <div class="taskbar-left">
+        <button class="taskbar-btn" id="start-btn" type="button" aria-label="Mở menu nhanh" aria-expanded="false" aria-controls="start-menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+
+        <div class="taskbar-search-wrap">
+          <svg class="taskbar-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input class="taskbar-search" id="taskbar-search" type="search" placeholder="Tìm bài tập, kỹ năng..." aria-label="Tìm kiếm nhanh bài tập hoặc trang" autocomplete="off" />
+          <div class="search-results-pop" id="search-results" role="region" aria-label="Kết quả tìm kiếm nhanh"></div>
+        </div>
+
+        <button class="taskbar-btn" id="taskbar-files-btn" type="button" aria-label="Mở kho tài liệu PDF">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 012-2h5l2 2h7a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V6z"/></svg>
+        </button>
+        <a href="print-portfolio.html" class="taskbar-btn" aria-label="Mở bản in A4">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
+        </a>
+      </div>
+
+      <div class="taskbar-right">
+        <span class="taskbar-pct" id="taskbar-pct" aria-hidden="true">00%</span>
+        <div class="taskbar-clock" id="taskbar-clock">
+          <span id="clock-time">16:00</span>
+          <span id="clock-date">21/12/2026</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>

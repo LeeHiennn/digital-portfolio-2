@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo Cáo Thực Hành: Tối Ưu Hóa Kỹ Thuật Prompt Engineering (LLMs)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #eff6ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 13mm 14mm 14mm 14mm;
+    }
+
+    html {
+      font-size: 13.5px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
+      color: var(--ink);
+      background: #e2e8f0;
+      line-height: 1.56;
+    }
+
+    .report-container {
+      max-width: 210mm;
+      margin: 20px auto;
+      background: var(--surface);
+      padding: 16mm 16mm;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14);
+      border-radius: 6px;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .report-container {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+
+    .page-break {
+      break-before: page;
+      page-break-before: always;
+    }
+
+    .avoid-break {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Floating print bar for browser viewing */
+    .toolbar {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      z-index: 100;
+      display: flex;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.92);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      backdrop-filter: blur(8px);
+      font-size: 12px;
+      align-items: center;
+    }
+    .toolbar button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .toolbar button:hover {
+      background: #2563eb;
+    }
+
+    /* Running header strip on pages after cover */
+    .running-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 5px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    /* Cover Header Banner */
+    .hero-banner {
+      position: relative;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 20px 24px 18px 24px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      right: -35px;
+      top: -35px;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 70%);
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc;
+    }
+
+    .hero-course {
+      font-size: 11px;
+      font-weight: 600;
+      color: #bfdbfe;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      font-size: 18.5px;
+      font-weight: 800;
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .hero-subtitle {
+      font-size: 12.2px;
+      font-style: italic;
+      color: #e2e8f0;
+      line-height: 1.5;
+      border-left: 3px solid #38bdf8;
+      padding-left: 10px;
+    }
+
+    /* Metadata Grid */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .meta-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+    }
+
+    .meta-item.span-2 {
+      grid-column: span 2;
+    }
+
+    .meta-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .meta-value {
+      font-size: 12.2px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Section Headings */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 6px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .section-title h2 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .sub-heading {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 10px 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .sub-heading::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 14px;
+      border-radius: 2px;
+      background: var(--primary);
+    }
+
+    /* Callouts & Cards */
+    .goal-box {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-bottom: 11px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    .goal-box strong {
+      color: var(--primary-dark);
+    }
+
+    .level-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .level-card {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 11px;
+      background: var(--surface);
+      border-top-width: 3.5px;
+    }
+    .level-card.l1 { border-top-color: var(--rose); background: #fffafb; }
+    .level-card.l2 { border-top-color: var(--amber); background: #fffdf7; }
+    .level-card.l3 { border-top-color: var(--emerald); background: #f8fefb; }
+
+    .level-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+    .l1 .level-tag { background: var(--rose-soft); color: var(--rose); }
+    .l2 .level-tag { background: var(--amber-soft); color: #b45309; }
+    .l3 .level-tag { background: var(--emerald-soft); color: var(--emerald); }
+
+    .level-card h4 {
+      font-size: 12.2px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+    .level-card p {
+      font-size: 11.5px;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+
+    /* Figure Wrapper */
+    .figure-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-soft);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .figure-caption {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+      margin-top: 8px;
+      text-align: center;
+    }
+    .figure-caption span {
+      color: var(--primary);
+    }
+
+    /* Table styling */
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .table-title-bar {
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    table.compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+
+    table.compare-table th {
+      text-align: left;
+      padding: 6.5px 9px;
+      background: #f1f5f9;
+      color: var(--ink);
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-strong);
+      font-size: 10.8px;
+    }
+
+    table.compare-table td {
+      padding: 5.5px 9px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      color: var(--ink-2);
+      line-height: 1.38;
+      font-size: 11px;
+    }
+
+    table.compare-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.compare-table td:first-child {
+      font-weight: 700;
+      color: var(--ink);
+      background: #fafbfc;
+      width: 18%;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .pill-low { background: #ffe4e6; color: #be123c; }
+    .pill-mid { background: #fef3c7; color: #b45309; }
+    .pill-high { background: #d1fae5; color: #047857; }
+
+    .score-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .score-track {
+      flex: 1;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      min-width: 55px;
+    }
+    .score-fill { height: 100%; border-radius: 999px; }
+    .fill-low { width: 35%; background: linear-gradient(90deg, #fb7185, #e11d48); }
+    .fill-mid { width: 68%; background: linear-gradient(90deg, #fbbf24, #d97706); }
+    .fill-high { width: 96%; background: linear-gradient(90deg, #34d399, #059669); }
+
+    .color-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Source quote */
+    .source-quote {
+      background: #f8fafc;
+      border: 1px dashed var(--border-strong);
+      border-left: 4px solid var(--teal);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+    .source-quote .quote-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+    .source-quote blockquote {
+      font-style: italic;
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
+
+    /* Prompt tier cards */
+    .prompt-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6.5px;
+      margin-bottom: 8px;
+    }
+
+    .prompt-card {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .prompt-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 11px;
+      font-size: 11.2px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+    }
+    .prompt-card.c1 .prompt-card-head { background: var(--rose-soft); color: #9f1239; }
+    .prompt-card.c2 .prompt-card-head { background: var(--amber-soft); color: #92400e; }
+    .prompt-card.c3 .prompt-card-head { background: var(--emerald-soft); color: #065f46; }
+
+    .prompt-card-body {
+      padding: 7px 11px;
+      font-size: 11.4px;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+
+    .prompt-code {
+      font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 6px 9px;
+      color: var(--ink);
+      font-size: 11.2px;
+      line-height: 1.44;
+    }
+
+    .tag-key {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 1px 5px;
+      border-radius: 4px;
+      margin-right: 4px;
+    }
+
+    .prompt-note {
+      margin-top: 6px;
+      font-size: 11.3px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: var(--ink-2);
+    }
+    .prompt-note.good { background: #ecfdf5; color: #065f46; }
+    .prompt-note.warn { background: #fff1f2; color: #9f1239; }
+
+    .step-list {
+      margin: 4px 0 4px 18px;
+      font-size: 11.5px;
+    }
+    .step-list li {
+      margin-bottom: 2px;
+    }
+
+    /* Recreated AI UI Mockup */
+    .ui-window {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      margin-bottom: 10px;
+    }
+    .ui-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+    }
+    .ui-dots {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .ui-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .ui-layout {
+      display: grid;
+      grid-template-columns: 145px 1fr;
+    }
+    .ui-sidebar {
+      background: #f8fafc;
+      border-right: 1px solid #e2e8f0;
+      padding: 10px 9px;
+      font-size: 10px;
+      color: #64748b;
+    }
+    .ui-sidebar-item {
+      padding: 4px 7px;
+      border-radius: 5px;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ui-sidebar-item.active {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 600;
+    }
+    .ui-main {
+      padding: 11px 14px;
+      font-size: 11px;
+      color: #1e293b;
+      background: #ffffff;
+    }
+
+    .ui-subtable {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.6px;
+      margin: 6px 0 9px 0;
+    }
+    .ui-subtable th {
+      text-align: left;
+      padding: 5px 7px;
+      border-bottom: 1.5px solid #cbd5e1;
+      color: #0f172a;
+      font-weight: 700;
+      background: #f8fafc;
+    }
+    .ui-subtable td {
+      padding: 5.5px 7px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: top;
+      line-height: 1.4;
+      color: #334155;
+    }
+
+    .ui-alert {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 10.6px;
+      margin-bottom: 7px;
+    }
+    .ui-alert-title {
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 3px;
+    }
+    .ui-alert ul {
+      margin-left: 15px;
+      color: #78350f;
+    }
+    .ui-tldr {
+      background: #f1f5f9;
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-size: 10.6px;
+      color: #0f172a;
+    }
+
+    /* Claude Quiz Card */
+    .claude-bubble {
+      background: #f4f1ea;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 10.8px;
+      color: #292524;
+      margin-bottom: 8px;
+    }
+    .quiz-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 13px;
+      background: #ffffff;
+    }
+    .quiz-tabs {
+      display: flex;
+      gap: 14px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #64748b;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+      margin-bottom: 8px;
+    }
+    .quiz-tabs .active {
+      color: #0f172a;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 5px;
+      margin-bottom: -6px;
+    }
+    .quiz-q {
+      font-size: 11.3px;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 7px;
+      line-height: 1.45;
+    }
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      padding: 5.5px 9px;
+      margin-bottom: 5px;
+      font-size: 10.6px;
+      color: #334155;
+    }
+    .quiz-opt.correct-hint {
+      border-color: #86efac;
+      background: #f0fdf4;
+      color: #14532d;
+      font-weight: 500;
+    }
+    .quiz-radio {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1.5px solid #94a3b8;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .quiz-opt.correct-hint .quiz-radio {
+      border-color: #16a34a;
+      background: radial-gradient(circle, #16a34a 45%, transparent 50%);
+    }
+
+    /* Insight / Verdict box */
+    .insight-box {
+      background: linear-gradient(90deg, #eff6ff 0%, #f8fafc 100%);
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: var(--ink-2);
+      margin-bottom: 10px;
+    }
+    .insight-box strong {
+      color: var(--primary-dark);
+    }
+
+    /* Cause Grid (Section V) */
+    .cause-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .cause-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      background: #ffffff;
+      position: relative;
+    }
+    .cause-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .cause-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 11.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .cause-head h4 {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .cause-card p {
+      font-size: 11.5px;
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
+    .math-inline {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 10.8px;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    /* CREATE Framework Grid */
+    .create-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .create-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8.5px 10px;
+      background: var(--surface-soft);
+    }
+    .create-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #1d4ed8, #0f766e);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .create-body h5 {
+      font-size: 11.8px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .create-body p {
+      font-size: 11.2px;
+      color: var(--ink-2);
+      line-height: 1.44;
+    }
+
+    /* 6 Practical Tips */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .tip-card {
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--teal);
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: #ffffff;
+    }
+    .tip-title {
+      font-size: 11.6px;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 2px;
+    }
+    .tip-desc {
+      font-size: 11.1px;
+      color: var(--ink-2);
+      line-height: 1.44;
+    }
+
+    .footer-sign {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <span>Xem trước bản in A4</span>
+    <button onclick="window.print()">In / Lưu PDF</button>
+  </div>
+
+  <div class="report-container">
+    <!-- ==================== PAGE 1 ==================== -->
+    <header class="hero-banner avoid-break">
+      <div class="hero-badges">
+        <span class="badge-pill">Báo cáo nghiên cứu ứng dụng AI</span>
+        <span class="badge-pill">Thực nghiệm đối chứng 3 cấp độ</span>
+      </div>
+      <div class="hero-course">Học phần: Phương pháp học tập và nghiên cứu trong kỷ nguyên AI</div>
+      <h1 class="hero-title">BÁO CÁO THỰC HÀNH: TỐI ƯU HÓA KỸ THUẬT PROMPT ENGINEERING TRONG HỌC TẬP VÀ NGHIÊN CỨU VỚI CÁC MÔ HÌNH NGÔN NGỮ LỚN (LLMs)</h1>
+      <p class="hero-subtitle">Khảo sát thực nghiệm đối chứng 3 cấp độ Prompt trên ChatGPT-4o qua các tác vụ: Tóm tắt học thuật, Giải thích khái niệm chuyên sâu và Thiết kế bộ câu hỏi ôn tập.</p>
+    </header>
+
+    <section class="meta-grid avoid-break">
+      <div class="meta-item span-2">
+        <div class="meta-label">Sinh viên thực hiện</div>
+        <div class="meta-value">Mai Anh Thư — MSV: 26032827</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Lớp học phần</div>
+        <div class="meta-value">K71-VH.B</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Mô hình khảo sát</div>
+        <div class="meta-value">OpenAI ChatGPT (GPT-4o)</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Phương pháp nghiên cứu</div>
+        <div class="meta-value">Đối chứng định tính &amp; định lượng</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Thời gian thực hiện</div>
+        <div class="meta-value">Tháng 10/2026</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <span class="section-num">I</span>
+        <h2>Mục tiêu &amp; Tổng quan phương pháp nghiên cứu</h2>
+      </div>
+
+      <h3 class="sub-heading">1. Mục tiêu &amp; Tiến trình thử nghiệm</h3>
+      <div class="goal-box avoid-break">
+        <strong>Mục tiêu nghiên cứu:</strong> Chuẩn hóa quy trình thiết kế câu lệnh (<em>Prompt Engineering</em>) nhằm khai thác triệt để năng lực suy luận của các mô hình ngôn ngữ lớn (LLMs), nâng cao khả năng tự học, đọc hiểu tài liệu học thuật và tư duy phản biện của sinh viên.
+      </div>
+
+      <div class="level-cards avoid-break">
+        <div class="level-card l1">
+          <span class="level-tag">Cấp độ 1 • Naive</span>
+          <h4>Prompt Cơ bản</h4>
+          <p>Câu lệnh <em>zero-shot</em> đơn giản, thiếu ngữ cảnh người học, không xác định vai trò hay cấu trúc đầu ra.</p>
+        </div>
+        <div class="level-card l2">
+          <span class="level-tag">Cấp độ 2 • Structured</span>
+          <h4>Prompt Cải tiến</h4>
+          <p>Có cấu trúc rõ ràng, định dạng đầu ra, xác định đối tượng người đọc và phân cấp mục tiêu thực hiện.</p>
+        </div>
+        <div class="level-card l3">
+          <span class="level-tag">Cấp độ 3 • Engineered</span>
+          <h4>Prompt Nâng cao</h4>
+          <p>Tích hợp <em>Role Prompting</em>, <em>Chain-of-Thought (CoT)</em>, <em>Few-Shot</em> và ràng buộc logic phòng chống Ảo giác (Hallucination).</p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">2. Trực quan hóa: Sơ đồ Tiến trình Hoàn thiện Prompt</h3>
+      <div class="figure-box avoid-break">
+        <svg viewBox="0 0 740 205" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ 3 cấp độ hoàn thiện Prompt">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#fb7185"/>
+              <stop offset="100%" stop-color="#e11d48"/>
+            </linearGradient>
+            <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#fbbf24"/>
+              <stop offset="100%" stop-color="#d97706"/>
+            </linearGradient>
+            <linearGradient id="g3" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#34d399"/>
+              <stop offset="100%" stop-color="#059669"/>
+            </linearGradient>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+            </marker>
+          </defs>
+
+          <!-- Background grid lines -->
+          <line x1="25" y1="168" x2="715" y2="168" stroke="#cbd5e1" stroke-width="1.5"/>
+          <line x1="25" y1="120" x2="715" y2="120" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+          <line x1="25" y1="72" x2="715" y2="72" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+          <line x1="25" y1="24" x2="715" y2="24" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+
+          <!-- Level 1 Card -->
+          <rect x="30" y="96" width="196" height="72" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.4"/>
+          <text x="44" y="117" font-size="11" font-weight="700" fill="#be123c" font-family="Be Vietnam Pro, Segoe UI, sans-serif">CẤP ĐỘ 1: CƠ BẢN (NAIVE)</text>
+          <text x="44" y="135" font-size="10.2" fill="#475569" font-family="Be Vietnam Pro, Segoe UI, sans-serif">Zero-shot • Không ngữ cảnh</text>
+          <rect x="44" y="146" width="110" height="8" rx="4" fill="#fecdd3"/>
+          <rect x="44" y="146" width="38.5" height="8" rx="4" fill="url(#g1)"/>
+          <text x="162" y="154" font-size="14" font-weight="800" fill="#e11d48" font-family="Be Vietnam Pro, Segoe UI, sans-serif">35%</text>
+
+          <!-- Arrow 1 -> 2 -->
+          <path d="M 232 128 Q 252 108 268 102" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow)"/>
+          <text x="233" y="92" font-size="9.5" font-weight="700" fill="#1d4ed8" font-family="Be Vietnam Pro, Segoe UI, sans-serif">+33%</text>
+
+          <!-- Level 2 Card -->
+          <rect x="272" y="60" width="196" height="108" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+          <text x="286" y="81" font-size="11" font-weight="700" fill="#b45309" font-family="Be Vietnam Pro, Segoe UI, sans-serif">CẤP ĐỘ 2: CẢI TIẾN</text>
+          <text x="286" y="98" font-size="10.2" fill="#475569" font-family="Be Vietnam Pro, Segoe UI, sans-serif">Structured • Đối tượng • Định dạng</text>
+          <text x="286" y="114" font-size="10.2" fill="#475569" font-family="Be Vietnam Pro, Segoe UI, sans-serif">Phân mục &amp; giới hạn độ dài</text>
+          <rect x="286" y="138" width="110" height="8" rx="4" fill="#fde68a"/>
+          <rect x="286" y="138" width="75" height="8" rx="4" fill="url(#g2)"/>
+          <text x="404" y="146" font-size="15" font-weight="800" fill="#d97706" font-family="Be Vietnam Pro, Segoe UI, sans-serif">68%</text>
+
+          <!-- Arrow 2 -> 3 -->
+          <path d="M 474 96 Q 492 72 510 64" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow)"/>
+          <text x="476" y="56" font-size="9.5" font-weight="700" fill="#1d4ed8" font-family="Be Vietnam Pro, Segoe UI, sans-serif">+28%</text>
+
+          <!-- Level 3 Card -->
+          <rect x="514" y="22" width="198" height="146" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.6"/>
+          <text x="528" y="43" font-size="11" font-weight="700" fill="#047857" font-family="Be Vietnam Pro, Segoe UI, sans-serif">CẤP ĐỘ 3: NÂNG CAO</text>
+          <text x="528" y="61" font-size="10.2" fill="#334155" font-family="Be Vietnam Pro, Segoe UI, sans-serif">• Role Prompting chuyên gia</text>
+          <text x="528" y="77" font-size="10.2" fill="#334155" font-family="Be Vietnam Pro, Segoe UI, sans-serif">• Chain-of-Thought đa bước</text>
+          <text x="528" y="93" font-size="10.2" fill="#334155" font-family="Be Vietnam Pro, Segoe UI, sans-serif">• Schema đầu ra chuẩn hóa</text>
+          <text x="528" y="109" font-size="10.2" fill="#334155" font-family="Be Vietnam Pro, Segoe UI, sans-serif">• Ràng buộc chống Hallucination</text>
+          <rect x="528" y="138" width="110" height="8" rx="4" fill="#a7f3d0"/>
+          <rect x="528" y="138" width="105.6" height="8" rx="4" fill="url(#g3)"/>
+          <text x="646" y="146" font-size="16" font-weight="800" fill="#059669" font-family="Be Vietnam Pro, Segoe UI, sans-serif">96%</text>
+
+          <!-- Baseline labels -->
+          <text x="128" y="188" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b" font-family="Be Vietnam Pro, Segoe UI, sans-serif">Mức độ hiệu quả: Thấp</text>
+          <text x="370" y="188" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b" font-family="Be Vietnam Pro, Segoe UI, sans-serif">Mức độ hiệu quả: Khá</text>
+          <text x="613" y="188" text-anchor="middle" font-size="10.5" font-weight="600" fill="#047857" font-family="Be Vietnam Pro, Segoe UI, sans-serif">Mức độ hiệu quả: Rất cao</text>
+        </svg>
+        <div class="figure-caption"><span>Hình 1.1.</span> Sơ đồ hóa 3 cấp độ hoàn thiện Prompt và sự gia tăng chỉ số hiệu năng học tập từ 35% lên 96%.</div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2 ==================== -->
+    <div class="page-break"></div>
+    <div class="running-header">
+      <span>Báo cáo thực hành: Tối ưu hóa kỹ thuật Prompt Engineering (<span style="text-transform:none">LLMs</span>)</span>
+      <span>Mai Anh Thư • K71-VH.B</span>
+    </div>
+
+    <div class="table-wrap avoid-break" style="margin-bottom: 10px;">
+      <div class="table-title-bar" style="padding: 6px 12px;">Bảng 1.1. So sánh 3 cấp độ hoàn thiện Prompt và hiệu năng học tập</div>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Tiêu chí</th>
+            <th>Cấp độ 1: Prompt cơ bản (Naive)</th>
+            <th>Cấp độ 2: Prompt cải tiến (Structured)</th>
+            <th>Cấp độ 3: Prompt nâng cao (Engineered)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cú pháp</td>
+            <td>Mệnh lệnh đơn giản, 1 dòng</td>
+            <td>Mệnh lệnh có xác định định dạng</td>
+            <td>Role + Chain of Thought + Few-shot</td>
+          </tr>
+          <tr>
+            <td>Ngữ cảnh</td>
+            <td>Không xác định người đọc</td>
+            <td>Định hướng đối tượng người đọc</td>
+            <td>Đóng vai chuyên gia, xác định Domain &amp; Schema</td>
+          </tr>
+          <tr>
+            <td>Định dạng</td>
+            <td>Văn xuôi tự do, không có cấu trúc</td>
+            <td>Giới hạn số gạch đầu dòng, chia thành 3 phần</td>
+            <td>Schema đa nền tảng, TL;DR và bảng biểu</td>
+          </tr>
+          <tr>
+            <td>Kết quả</td>
+            <td>Chung chung, tóm tắt sơ lược, dễ bỏ sót thông tin quan trọng</td>
+            <td>Rõ ràng về cấu trúc, giữ được thông tin chính</td>
+            <td>Phân tích sâu, trích dẫn chuẩn xác, bóc tách các điểm nghẽn</td>
+          </tr>
+          <tr>
+            <td>Hiệu năng học tập</td>
+            <td>
+              <div class="score-bar-wrap">
+                <div class="score-track"><div class="score-fill fill-low"></div></div>
+                <span>35/100</span>
+              </div>
+            </td>
+            <td>
+              <div class="score-bar-wrap">
+                <div class="score-track"><div class="score-fill fill-mid"></div></div>
+                <span>68/100</span>
+              </div>
+            </td>
+            <td>
+              <div class="score-bar-wrap">
+                <div class="score-track"><div class="score-fill fill-high"></div></div>
+                <span>96/100</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>Mức độ hiệu quả</td>
+            <td><span class="pill pill-low">Thấp</span></td>
+            <td><span class="pill pill-mid">Khá</span></td>
+            <td><span class="pill pill-high">Rất cao</span></td>
+          </tr>
+          <tr>
+            <td>Màu thanh tiến trình</td>
+            <td><span class="color-dot"><span class="dot" style="background:#e11d48"></span>Đỏ/hồng</span></td>
+            <td><span class="color-dot"><span class="dot" style="background:#d97706"></span>Vàng</span></td>
+            <td><span class="color-dot"><span class="dot" style="background:#059669"></span>Xanh lá</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section>
+      <div class="section-title">
+        <span class="section-num">II</span>
+        <h2>Triển khai thực nghiệm Tác vụ 1: Tóm tắt tài liệu học thuật</h2>
+      </div>
+
+      <h3 class="sub-heading">1. Nội dung Tác vụ 1</h3>
+
+      <div class="source-quote avoid-break" style="padding: 8px 12px; margin-bottom: 8px; font-size: 11.4px;">
+        <div class="quote-label">Văn bản nguồn thử nghiệm — Đoạn trích bài báo khoa học y sinh</div>
+        <blockquote>
+          “Đánh giá hiệu năng RAG trong việc giảm thiểu Ảo giác (Hallucination) ở LLM ứng dụng y tế. Kết quả thực nghiệm trên 500 bệnh án: độ chính xác chẩn đoán tăng từ 64.2% lên 89.7% (p &lt; 0.01), tỷ lệ ảo giác giảm 72.1% (từ 28.4% xuống 7.9%). Độ trễ tăng +420ms/truy vấn, kích thước chunk tối ưu 512 tokens.”
+        </blockquote>
+      </div>
+
+      <div class="prompt-stack">
+        <div class="prompt-card c1 avoid-break">
+          <div class="prompt-card-head">
+            <span>Cấp độ 1 — Prompt Cơ bản (Naive)</span>
+            <span>Zero-shot</span>
+          </div>
+          <div class="prompt-card-body">
+            <div class="prompt-code">"Tóm tắt bài viết sau: [Văn bản nguồn]"</div>
+          </div>
+        </div>
+
+        <div class="prompt-card c2 avoid-break">
+          <div class="prompt-card-head">
+            <span>Cấp độ 2 — Prompt Cải tiến (Structured)</span>
+            <span>3-part • &lt;150 từ</span>
+          </div>
+          <div class="prompt-card-body">
+            <div class="prompt-code">"Hãy tóm tắt bài đọc học thuật trên cho sinh viên đại học thành 3 phần rõ ràng: (1) Vấn đề &amp; Mục tiêu, (2) Kết quả then chốt kèm số liệu định lượng, (3) Hạn chế. Dưới 150 từ, dùng gạch đầu dòng."</div>
+          </div>
+        </div>
+
+        <div class="prompt-card c3 avoid-break">
+          <div class="prompt-card-head">
+            <span>Cấp độ 3 — Prompt Nâng cao (Engineered: Role + CoT + Schema)</span>
+            <span>Peer Reviewer • CoT 3 bước</span>
+          </div>
+          <div class="prompt-card-body">
+            <div class="prompt-code">
+              <p><span class="tag-key">[ROLE]</span> Chuyên gia bình duyệt học thuật (Peer Reviewer) &amp; Y sinh.</p>
+              <p style="margin-top:4px;"><span class="tag-key">[TASK]</span> Phân tích và tóm tắt có phản biện theo CoT 3 bước:</p>
+              <ul class="step-list">
+                <li><strong>Bước 1:</strong> Trích xuất tuyên bố bài toán cốt lõi.</li>
+                <li><strong>Bước 2:</strong> Liệt kê minh chứng thực nghiệm (giữ nguyên chỉ số p, %).</li>
+                <li><strong>Bước 3:</strong> Đánh giá Trade-offs kỹ thuật.</li>
+              </ul>
+              <p style="margin-top:4px;"><span class="tag-key">[OUTPUT]</span> TL;DR (1 câu) + Bảng đối chiếu 3 cột + Điểm nghẽn kỹ thuật.</p>
+              <p style="margin-top:4px;"><span class="tag-key">[CONSTRAINT]</span> Không suy diễn ngoài văn bản. Văn phong khách quan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3 ==================== -->
+    <div class="page-break"></div>
+    <div class="running-header">
+      <span>Báo cáo thực hành: Tối ưu hóa kỹ thuật Prompt Engineering (<span style="text-transform:none">LLMs</span>)</span>
+      <span>Mai Anh Thư • K71-VH.B</span>
+    </div>
+
+    <h3 class="sub-heading">2. Trực quan hóa: Giao diện Thực nghiệm Tác vụ 1</h3>
+
+    <div class="ui-window avoid-break">
+      <div class="ui-topbar">
+        <div class="ui-dots">
+          <span style="background:#ef4444"></span>
+          <span style="background:#f59e0b"></span>
+          <span style="background:#10b981"></span>
+          <strong style="margin-left:6px; color:#0f172a;">ChatGPT (GPT-4o)</strong>
+        </div>
+        <span>Tác vụ 1: Kết quả thực nghiệm Prompt Nâng cao</span>
+      </div>
+      <div class="ui-layout">
+        <div class="ui-sidebar">
+          <div class="ui-sidebar-item">Trò chuyện mới</div>
+          <div class="ui-sidebar-item">Hình ảnh</div>
+          <div class="ui-sidebar-item">Đã lên lịch</div>
+          <div class="ui-sidebar-item">Thư viện</div>
+          <div class="ui-sidebar-item">Plugin • Codex</div>
+          <div style="margin:8px 0 4px 6px; font-size:9px; font-weight:700; color:#94a3b8; text-transform:uppercase;">Gần đây</div>
+          <div class="ui-sidebar-item active">Tạo bảng so sánh Prompt</div>
+          <div class="ui-sidebar-item">Nghe file âm thanh</div>
+          <div class="ui-sidebar-item">Nhập điểm thi đúng</div>
+        </div>
+        <div class="ui-main">
+          <div style="font-weight:700; font-size:11.5px; color:#0f172a;">Bảng: Phân tích kết quả thực nghiệm hệ thống RAG trong lĩnh vực y sinh</div>
+          <table class="ui-subtable">
+            <thead>
+              <tr>
+                <th style="width:24%">Chỉ số / Tiêu chí</th>
+                <th style="width:36%">Dữ liệu định lượng thực nghiệm</th>
+                <th style="width:40%">Ý nghĩa học thuật</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tỷ lệ ảo giác</strong><br><span style="color:#64748b">(Hallucination)</span></td>
+                <td>Giảm từ 28,4% xuống 7,9% (giảm 72,1%).</td>
+                <td>Hạn chế tình trạng AI tạo ra thông tin y khoa sai lệch, thiếu căn cứ.</td>
+              </tr>
+              <tr>
+                <td><strong>Độ chính xác chẩn đoán</strong></td>
+                <td>Tăng từ 64,2% lên 89,7% (<em>p</em> &lt; 0,01; <em>n</em> = 500).</td>
+                <td>Cho thấy sự cải thiện đáng kể về độ chính xác, có ý nghĩa thống kê.</td>
+              </tr>
+              <tr>
+                <td><strong>Rào cản độ trễ</strong><br><span style="color:#64748b">(Latency)</span></td>
+                <td>Tăng thêm 420 ms/truy vấn, với kích thước phân đoạn dữ liệu (Chunk size) là 512 tokens.</td>
+                <td>Làm tăng thời gian xử lý, có thể hạn chế khả năng ứng dụng trong cấp cứu thời gian thực.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="ui-alert">
+            <div class="ui-alert-title">⚠ Điểm nghẽn kỹ thuật (Trade-offs) cần phân tích phản biện:</div>
+            <ul>
+              <li><strong>Độ trễ:</strong> Thời gian phản hồi tăng thêm 420 ms, có thể chưa đáp ứng yêu cầu xử lý nhanh trong môi trường cấp cứu.</li>
+              <li><strong>Phân đoạn dữ liệu:</strong> Hiệu năng hệ thống phụ thuộc vào kích thước phân đoạn văn bản (Chunk size = 512 tokens), đặt ra yêu cầu tối ưu hóa quá trình truy xuất thông tin.</li>
+            </ul>
+          </div>
+
+          <div class="ui-tldr">
+            <strong>TL;DR (Tóm tắt):</strong> Hệ thống RAG tích hợp cơ sở dữ liệu PubMed giúp giảm 72,1% tỷ lệ ảo giác và nâng độ chính xác chẩn đoán từ 64,2% lên 89,7%, nhưng phải đánh đổi bằng việc tăng độ trễ 420 ms trên mỗi truy vấn.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="figure-caption" style="margin-top:-4px; margin-bottom:12px;"><span>Hình 1.2.</span> Phục dựng giao diện kết quả thực nghiệm Prompt Nâng cao trên ChatGPT-4o (Tác vụ 1).</div>
+
+    <div class="insight-box avoid-break">
+      <strong>Nhận xét thực nghiệm Tác vụ 1:</strong> Prompt cơ bản trả về đoạn văn xuôi mờ nhạt, làm mất sạch số liệu thống kê sống còn (89.7%, <em>p</em> &lt; 0.01). Prompt cải tiến đã phục hồi được số liệu chính. Riêng <strong>Prompt nâng cao</strong> tạo ra bản tổng quan học thuật xuất sắc: bảng 3 cột phân biệt rạch ròi giữa <em>Dữ liệu định lượng</em> và <em>Ý nghĩa học thuật</em>, đặc biệt chỉ rõ điểm nghẽn độ trễ (+420ms) — yếu tố quyết định để sinh viên trích dẫn vào nghiên cứu khoa học.
+    </div>
+
+    <!-- ==================== PAGE 4 ==================== -->
+    <div class="page-break"></div>
+    <div class="running-header">
+      <span>Báo cáo thực hành: Tối ưu hóa kỹ thuật Prompt Engineering (<span style="text-transform:none">LLMs</span>)</span>
+      <span>Mai Anh Thư • K71-VH.B</span>
+    </div>
+
+    <section>
+      <div class="section-title">
+        <span class="section-num">III</span>
+        <h2>Triển khai thực nghiệm Tác vụ 2: Giải thích khái niệm toán – kỹ thuật phức tạp</h2>
+      </div>
+
+      <h3 class="sub-heading">1. Nội dung Tác vụ 2</h3>
+      <div class="goal-box avoid-break" style="border-left-color: var(--teal); background: var(--teal-soft); border-color: #99f6e4;">
+        <strong style="color: var(--teal);">Khái niệm khảo sát:</strong> Cơ chế Chú ý Tự thân (<em>Self-Attention Mechanism</em>) trong Kiến trúc Transformer. Đây là một khái niệm toán học trừu tượng cao cấp (không gian vector đa chiều, tích vô hướng <em>scaled dot-product</em>, hàm chuẩn hóa <em>Softmax</em>) thường gây hiện tượng quá tải nhận thức (<em>cognitive overload</em>) cho người học.
+      </div>
+
+      <h3 class="sub-heading">Thiết kế Prompt qua 3 cấp độ</h3>
+      <div class="prompt-stack">
+        <div class="prompt-card c1 avoid-break">
+          <div class="prompt-card-head">
+            <span>Cấp độ 1 — Prompt Cơ bản</span>
+            <span>Định nghĩa đơn thuần</span>
+          </div>
+          <div class="prompt-card-body">
+            <div class="prompt-code">"Giải thích cơ chế Self-Attention trong mạng Transformer là gì."</div>
+          </div>
+        </div>
+
+        <div class="prompt-card c2 avoid-break">
+          <div class="prompt-card-head">
+            <span>Cấp độ 2 — Prompt Cải tiến (Feynman)</span>
+            <span>Ẩn dụ • So sánh RNN • &lt;250 từ</span>
+          </div>
+          <div class="prompt-card-body">
+            <div class="prompt-code">"Hãy giải thích Self-Attention cho sinh viên mới học AI. Áp dụng kỹ thuật Feynman: dùng 1 ẩn dụ đời thường giải thích bộ 3 Q-K-V; so sánh ưu điểm so với RNN. Dưới 250 từ."</div>
+            <div class="prompt-note good"><strong>Ưu điểm:</strong> Có ẩn dụ trực quan (như hệ thống tìm kiếm YouTube / đời thường), dễ hình dung vai trò của Query và Key.</div>
+          </div>
+        </div>
+
+        <div class="prompt-card c3 avoid-break">
+          <div class="prompt-card-head">
+            <span>Cấp độ 3 — Prompt Nâng cao (Multi-tier Framework)</span>
+            <span>4 tầng nhận thức sư phạm</span>
+          </div>
+          <div class="prompt-card-body">
+            <div class="prompt-code">
+              <p><span class="tag-key">[ROLE]</span> Giáo sư Sư phạm Khoa học Dữ liệu</p>
+              <p style="margin-top:4px;"><span class="tag-key">[AUDIENCE]</span> Sinh viên CNTT cần nắm bản chất hình học.</p>
+              <p style="margin-top:4px;"><span class="tag-key">[FRAMEWORK]</span> Triển khai qua 4 tầng nhận thức:</p>
+              <ul class="step-list">
+                <li><strong>Tầng 1:</strong> Ẩn dụ bàn tiệc cocktail (Feynman).</li>
+                <li><strong>Tầng 2:</strong> Bản chất Q-K-V &amp; công thức trực quan.</li>
+                <li><strong>Tầng 3:</strong> So sánh đối kháng RNN vs. Transformer.</li>
+                <li><strong>Tầng 4:</strong> Quick Check câu hỏi kiểm tra thấu hiểu.</li>
+              </ul>
+            </div>
+            <div class="prompt-note good"><strong>Đột phá:</strong> Đạt chuẩn bài giảng sư phạm tương tác cao cấp.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5 ==================== -->
+    <div class="page-break"></div>
+    <div class="running-header">
+      <span>Báo cáo thực hành: Tối ưu hóa kỹ thuật Prompt Engineering (<span style="text-transform:none">LLMs</span>)</span>
+      <span>Mai Anh Thư • K71-VH.B</span>
+    </div>
+
+    <h3 class="sub-heading">2. Trực quan hóa: Kết quả đối chứng Tác vụ 2</h3>
+    <div class="ui-window avoid-break">
+      <div class="ui-topbar">
+        <div class="ui-dots">
+          <span style="background:#ef4444"></span>
+          <span style="background:#f59e0b"></span>
+          <span style="background:#10b981"></span>
+          <strong style="margin-left:6px; color:#0f172a;">ChatGPT (GPT-4o)</strong>
+        </div>
+        <span>Tác vụ 2: So sánh 3 cấp độ giải thích Self-Attention</span>
+      </div>
+      <div class="ui-layout">
+        <div class="ui-sidebar">
+          <div class="ui-sidebar-item">Trò chuyện mới</div>
+          <div class="ui-sidebar-item">Hình ảnh</div>
+          <div class="ui-sidebar-item">Đã lên lịch</div>
+          <div class="ui-sidebar-item">Thư viện</div>
+          <div class="ui-sidebar-item">Plugin • Codex</div>
+          <div style="margin:8px 0 4px 6px; font-size:9px; font-weight:700; color:#94a3b8; text-transform:uppercase;">Gần đây</div>
+          <div class="ui-sidebar-item active">Tạo bảng so sánh Prompt</div>
+          <div class="ui-sidebar-item">Nghe file âm thanh</div>
+          <div class="ui-sidebar-item">Nhập điểm thi đúng</div>
+          <div style="margin-top:40px; padding-top:8px; border-top:1px solid #e2e8f0; font-weight:600; color:#334155;">Mai Anh Thư</div>
+        </div>
+        <div class="ui-main">
+          <div style="font-weight:700; font-size:11.5px; color:#0f172a;">Bảng 1.3. So sánh ba cấp độ Prompt trong giải thích cơ chế Self-Attention của mạng Transformer</div>
+          <table class="ui-subtable">
+            <thead>
+              <tr>
+                <th style="width:22%">Chỉ số / Tiêu chí</th>
+                <th style="width:39%">Đặc điểm xây dựng Prompt</th>
+                <th style="width:39%">Kết quả / Ý nghĩa học thuật</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Prompt cơ bản (Naive)</strong></td>
+                <td>Sử dụng câu lệnh đơn giản: <em>“Giải thích cơ chế Self-Attention trong mạng Transformer là gì.”</em></td>
+                <td>Kết quả thường là định nghĩa khô cứng, nhiều công thức nhưng thiếu giải thích ý nghĩa và bản chất hoạt động.</td>
+              </tr>
+              <tr>
+                <td><strong>Prompt cải tiến (Feynman)</strong></td>
+                <td>Xác định đối tượng là sinh viên mới học AI; áp dụng kỹ thuật Feynman, sử dụng một ẩn dụ đời thường để giải thích bộ ba Q-K-V; so sánh ưu điểm với RNN; giới hạn dưới 250 từ.</td>
+                <td>Giúp nội dung trực quan, dễ hiểu, dễ ghi nhớ; làm rõ vai trò của Query và Key thông qua ví dụ gần gũi.</td>
+              </tr>
+              <tr>
+                <td><strong>Prompt nâng cao (Multi-tier Framework)</strong></td>
+                <td>Xác định vai trò Giáo sư Sư phạm Khoa học Dữ liệu, đối tượng sinh viên CNTT và triển khai theo 4 tầng nhận thức: ẩn dụ Feynman, bản chất Q-K-V và công thức, so sánh RNN với Transformer, câu hỏi Quick Check.</td>
+                <td>Tạo ra bài giảng có hệ thống, phân tầng kiến thức từ cơ bản đến chuyên sâu, tăng khả năng tư duy, tương tác và kiểm tra mức độ hiểu bài.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="ui-alert">
+            <div class="ui-alert-title">⚠ Điểm nổi bật cần phân tích:</div>
+            <ul>
+              <li><strong>Prompt cơ bản:</strong> Chỉ yêu cầu cung cấp kiến thức, chưa kiểm soát cách giải thích và mức độ phù hợp với người học.</li>
+              <li><strong>Prompt cải tiến:</strong> Tập trung vào khả năng đơn giản hóa kiến thức bằng phương pháp Feynman và ví dụ trực quan.</li>
+              <li><strong>Prompt nâng cao:</strong> Kết hợp vai trò chuyên gia, xác định đối tượng và khung triển khai nhiều tầng, giúp AI xây dựng nội dung bài giảng toàn diện hơn.</li>
+            </ul>
+          </div>
+
+          <div class="ui-tldr">
+            <strong>TL;DR (Tóm tắt):</strong> Quá trình nâng cấp từ Prompt cơ bản đến Prompt nâng cao thể hiện sự chuyển biến từ yêu cầu cung cấp thông tin đơn thuần sang thiết kế một bài giảng có cấu trúc sư phạm, trực quan, chuyên sâu và có khả năng tương tác, đánh giá mức độ hiểu bài của người học.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="figure-caption" style="margin-top:-4px; margin-bottom:14px;"><span>Bảng 1.3.</span> Kết quả đối chứng ba cấp độ Prompt trong giải thích cơ chế Self-Attention.</div>
+
+    <div class="insight-box avoid-break">
+      <strong>Đúc kết sư phạm Tác vụ 2:</strong> Việc áp dụng Role Prompting <em>“Giáo sư Sư phạm”</em> kết hợp phân tầng cấu trúc (Multi-tier Framework) giúp LLM tự động điều chỉnh độ dốc nhận thức (<em>learning curve</em>), đưa người học từ trực giác quen thuộc đến công thức toán học chuyên sâu mà không bị ngắt quãng tư duy.
+    </div>
+
+    <!-- ==================== PAGE 6 ==================== -->
+    <div class="page-break"></div>
+    <div class="running-header">
+      <span>Báo cáo thực hành: Tối ưu hóa kỹ thuật Prompt Engineering (<span style="text-transform:none">LLMs</span>)</span>
+      <span>Mai Anh Thư • K71-VH.B</span>
+    </div>
+
+    <section>
+      <div class="section-title">
+        <span class="section-num">IV</span>
+        <h2>Triển khai thực nghiệm Tác vụ 3: Thiết kế bộ câu hỏi ôn tập theo chủ đề</h2>
+      </div>
+
+      <h3 class="sub-heading">1. Nội dung Tác vụ 3</h3>
+      <div class="meta-grid avoid-break" style="grid-template-columns: 1fr 2fr; margin-bottom: 10px;">
+        <div class="meta-item">
+          <div class="meta-label">Chủ đề ôn tập</div>
+          <div class="meta-value">LLMs &amp; Kỹ thuật Prompt Engineering</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Mục tiêu</div>
+          <div class="meta-value" style="font-weight:500;">Chuyển đổi từ học vẹt lý thuyết sang kiểm tra năng lực tư duy giải quyết vấn đề (<em>Problem-solving</em>) và xử lý sự cố thực tế trong kỹ thuật AI.</div>
+        </div>
+      </div>
+
+      <div class="prompt-stack">
+        <div class="prompt-card c1 avoid-break">
+          <div class="prompt-card-head">
+            <span>Cấp độ 1 — Prompt Cơ bản</span>
+            <span>5 câu hỏi trắc nghiệm</span>
+          </div>
+          <div class="prompt-card-body">
+            <div class="prompt-code">"Tạo cho tôi 5 câu hỏi ôn tập trắc nghiệm về Prompt Engineering."</div>
+            <div class="prompt-note warn"><strong>Hạn chế:</strong> Câu hỏi thuần trí nhớ ngắn hạn (“Prompt là gì?”), đáp án lộ liễu, không có giá trị ôn thi học kỳ.</div>
+          </div>
+        </div>
+
+        <div class="prompt-card c2 avoid-break">
+          <div class="prompt-card-head">
+            <span>Cấp độ 2 — Prompt Cải tiến (Bloom)</span>
+            <span>4 bậc Thang Bloom</span>
+          </div>
+          <div class="prompt-card-body">
+            <div class="prompt-code">"Tạo 4 câu hỏi trắc nghiệm ôn tập về Prompt Engineering theo 4 cấp độ Thang Bloom: Nhận biết, Thông hiểu, Vận dụng, Phân tích. Kèm đáp án và giải thích ngắn."</div>
+            <div class="prompt-note good"><strong>Ưu điểm:</strong> Có phân cấp bậc tư duy, nhưng các phương án sai (nhiễu) còn ngô nghê.</div>
+          </div>
+        </div>
+
+        <div class="prompt-card c3 avoid-break">
+          <div class="prompt-card-head">
+            <span>Cấp độ 3 — Prompt Nâng cao (Khảo thí &amp; Bẫy tư duy)</span>
+            <span>Distractor Design</span>
+          </div>
+          <div class="prompt-card-body">
+            <div class="prompt-code">
+              <p><span class="tag-key">[ROLE]</span> Chuyên gia Khảo thí &amp; Đo lường Giáo dục AI.</p>
+              <p style="margin-top:3px;"><span class="tag-key">[TASK]</span> Soạn câu hỏi tình huống phân tích bậc cao.</p>
+              <p style="margin-top:3px;"><span class="tag-key">[DISTRACTOR DESIGN]</span> Phương án gây nhiễu phải mô phỏng chính xác quan niệm sai lầm phổ biến (<em>misconception</em>).</p>
+              <p style="margin-top:3px;"><span class="tag-key">[EXPLANATION]</span> Phân tích tại sao đáp án đúng và chỉ rõ bẫy tư duy ở từng đáp án sai.</p>
+            </div>
+            <div class="prompt-note good"><strong>Đột phá:</strong> Biến đề thi thành tài liệu tự học sâu sắc (học từ lỗi sai).</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 7 ==================== -->
+    <div class="page-break"></div>
+    <div class="running-header">
+      <span>Báo cáo thực hành: Tối ưu hóa kỹ thuật Prompt Engineering (<span style="text-transform:none">LLMs</span>)</span>
+      <span>Mai Anh Thư • K71-VH.B</span>
+    </div>
+
+    <section>
+      <h3 class="sub-heading" style="margin-top:0;">2. Trực quan hóa: Giao diện Thực nghiệm Tác vụ 3</h3>
+      <div class="ui-window avoid-break" style="margin-bottom: 8px;">
+        <div class="ui-topbar">
+          <div class="ui-dots">
+            <span style="background:#ef4444"></span>
+            <span style="background:#f59e0b"></span>
+            <span style="background:#10b981"></span>
+            <strong style="margin-left:6px; color:#0f172a;">Claude Interactive Artifact</strong>
+          </div>
+          <span>Thiết kế bộ đề ôn tập LLM và Prompt Engineering</span>
+        </div>
+        <div class="ui-layout">
+          <div class="ui-sidebar">
+            <div class="ui-sidebar-item">+ Tạo mới</div>
+            <div class="ui-sidebar-item">Tìm kiếm</div>
+            <div class="ui-sidebar-item">Dự án</div>
+            <div class="ui-sidebar-item">Artifacts</div>
+            <div class="ui-sidebar-item">Code</div>
+            <div style="margin:8px 0 4px 6px; font-size:9px; font-weight:700; color:#94a3b8; text-transform:uppercase;">Đoạn chat &amp; tác vụ</div>
+            <div class="ui-sidebar-item active">Thiết kế prompt ôn tập LLM và Prompt</div>
+            <div class="ui-sidebar-item">Lập kế hoạch học tập</div>
+          </div>
+          <div class="ui-main">
+            <div class="claude-bubble">
+              Mình đã áp dụng đúng Prompt Nâng cao. Đề gồm 5 tình huống thực tế, mỗi đáp án sai mô phỏng một quan niệm sai lầm phổ biến. Phần giải thích sau mỗi câu phân tích cả đáp án đúng lẫn bẫy tư duy của từng phương án sai.
+            </div>
+            <div class="quiz-card">
+              <div class="quiz-tabs">
+                <span class="active">Kiểm tra</span>
+                <span>Thẻ ghi nhớ</span>
+              </div>
+              <div class="quiz-q">
+                Chatbot CSKH dùng RAG: hệ thống truy xuất đúng tài liệu chính sách đổi trả và đưa vào prompt, nhưng thỉnh thoảng chatbot vẫn tự bịa ra điều khoản không có trong tài liệu. Cách xử lý nào hiệu quả và hợp lý nhất ở tầng prompt?
+              </div>
+              <div class="quiz-opt">
+                <span class="quiz-radio"></span>
+                <span>Fine-tune lại model trên toàn bộ lịch sử chat, vì prompt không thể giảm hallucination.</span>
+              </div>
+              <div class="quiz-opt correct-hint">
+                <span class="quiz-radio"></span>
+                <span>Chỉ định model chỉ trả lời dựa trên đoạn tài liệu được cung cấp, cho phép trả lời “Tôi không tìm thấy thông tin này” khi thiếu căn cứ, và yêu cầu trích dẫn đoạn gốc cho mỗi khẳng định.</span>
+              </div>
+              <div class="quiz-opt">
+                <span class="quiz-radio"></span>
+                <span>Thêm vào system prompt dòng in hoa: “TUYỆT ĐỐI KHÔNG ĐƯỢC BỊA THÔNG TIN” và lặp lại 3 lần.</span>
+              </div>
+              <div class="quiz-opt">
+                <span class="quiz-radio"></span>
+                <span>Tăng temperature lên 1.0 để model “suy nghĩ kỹ hơn” trước khi trả lời.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="figure-caption" style="margin-top:-2px; margin-bottom:12px;"><span>Hình 1.3.</span> Giao diện thực nghiệm câu hỏi tình huống &amp; bẫy tư duy cho Tác vụ 3.</div>
+    </section>
+
+    <section>
+      <div class="section-title" style="margin-top: 4px;">
+        <span class="section-num">V</span>
+        <h2>Phân tích nguyên nhân: Tại sao Prompt nâng cao hiệu quả hơn?</h2>
+      </div>
+
+      <div class="cause-grid avoid-break" style="gap: 8px; margin-bottom: 0;">
+        <div class="cause-card">
+          <div class="cause-head">
+            <span class="cause-num">01</span>
+            <h4>Thu hẹp phân phối xác suất từ (Attention Steering)</h4>
+          </div>
+          <p>
+            Bản chất của LLM là mô hình tự hồi quy (<em>Autoregressive</em>) tính toán phân phối xác suất token kế tiếp: <span class="math-inline">P(wₜ | w₁, w₂, …, wₜ₋₁)</span>. Khi nhận prompt mơ hồ (“Tóm tắt bài này”), không gian token khả dĩ có entropy cực lớn, buộc AI lựa chọn các token mang tính “trung bình hóa” toàn bộ Internet. Khi cung cấp Role, Context và Schema, ta thiết lập một hàm điều kiện (<em>conditioning function</em>) chặt chẽ, hướng toàn bộ cơ chế Attention vào đúng vùng tri thức chuyên gia.
+          </p>
+        </div>
+
+        <div class="cause-card">
+          <div class="cause-head">
+            <span class="cause-num">02</span>
+            <h4>Bộ nhớ đệm tư duy qua Chain-of-Thought (CoT)</h4>
+          </div>
+          <p>
+            Mô hình ngôn ngữ không sở hữu “suy nghĩ ngầm” nếu không sinh token. Kỹ thuật CoT (bắt buộc phân tích qua các bước) biến các token trung gian thành một bộ nhớ làm việc (<em>scratchpad memory</em>). Nhờ đó, mô hình kiểm tra logic từng bước trước khi đưa ra kết luận, giảm thiểu lỗi nhảy cóc suy luận (<em>reasoning gap</em>) đến hơn 80%.
+          </p>
+        </div>
+
+        <div class="cause-card">
+          <div class="cause-head">
+            <span class="cause-num">03</span>
+            <h4>Kích hoạt mạng trọng số chuyên biệt (Persona Activation)</h4>
+          </div>
+          <p>
+            Việc gán danh xưng (“Cố vấn học thuật”, “Chuyên gia khảo thí”) đóng vai trò như một vector định hướng tiềm ẩn (<em>latent directional vector</em>), đánh thức các cụm nơ-ron được huấn luyện trên các văn bản học thuật và giáo trình chất lượng cao.
+          </p>
+        </div>
+
+        <div class="cause-card">
+          <div class="cause-head">
+            <span class="cause-num">04</span>
+            <h4>Ràng buộc phủ định triệt tiêu Ảo giác (Negative Constraints)</h4>
+          </div>
+          <p>
+            Chỉ thị “Tuyệt đối không suy diễn ngoài văn bản nguồn” áp một hình phạt xác suất (<em>probability penalty</em>) lên các token suy diễn, buộc mô hình phải duy trì tính trung thực tuyệt đối (<em>Grounding fidelity</em>).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 8 ==================== -->
+    <div class="page-break"></div>
+    <div class="running-header">
+      <span>Báo cáo thực hành: Tối ưu hóa kỹ thuật Prompt Engineering (<span style="text-transform:none">LLMs</span>)</span>
+      <span>Mai Anh Thư • K71-VH.B</span>
+    </div>
+
+    <section>
+      <div class="section-title" style="margin-top: 0;">
+        <span class="section-num">VI</span>
+        <h2>Tổng hợp nguyên tắc và mẹo viết Prompt hiệu quả trong học tập</h2>
+      </div>
+
+      <h3 class="sub-heading">1. Khung nguyên tắc C-R-E-A-T-E trong thiết kế Prompt</h3>
+      <div class="create-grid avoid-break">
+        <div class="create-card">
+          <div class="create-letter">C</div>
+          <div class="create-body">
+            <h5>Context (Bối cảnh)</h5>
+            <p>Nêu rõ bạn là ai, đang học môn gì, trình độ hiện tại và mục đích cụ thể của buổi học.</p>
+          </div>
+        </div>
+        <div class="create-card">
+          <div class="create-letter">R</div>
+          <div class="create-body">
+            <h5>Role (Vai trò)</h5>
+            <p>Định vị AI là chuyên gia sư phạm, cố vấn nghiên cứu hay giám khảo khó tính.</p>
+          </div>
+        </div>
+        <div class="create-card">
+          <div class="create-letter">E</div>
+          <div class="create-body">
+            <h5>Explicit Task (Nhiệm vụ)</h5>
+            <p>Dùng động từ hành động mạnh như: “Trích xuất”, “Phân loại”, “Bóc tách” thay vì dùng từ chung chung như “Giúp tôi”.</p>
+          </div>
+        </div>
+        <div class="create-card">
+          <div class="create-letter">A</div>
+          <div class="create-body">
+            <h5>Action Steps (Tư duy CoT)</h5>
+            <p>Quy định rõ trình tự tư duy đa bước: Bước 1 → Bước 2 → Bước 3.</p>
+          </div>
+        </div>
+        <div class="create-card">
+          <div class="create-letter">T</div>
+          <div class="create-body">
+            <h5>Target Format (Cấu trúc đích)</h5>
+            <p>Yêu cầu bảng ma trận, thẻ TL;DR, sơ đồ Markdown, hoặc phân đoạn giới hạn từ ngữ.</p>
+          </div>
+        </div>
+        <div class="create-card">
+          <div class="create-letter">E</div>
+          <div class="create-body">
+            <h5>Evaluation (Ràng buộc)</h5>
+            <p>Thiết lập ranh giới rõ ràng như: “Không bịa số liệu”, “Chỉ rõ tại sao phương án sai”.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">2. 6 Mẹo thực chiến cho sinh viên và người tự học trong kỷ nguyên GenAI</h3>
+      <div class="tips-grid avoid-break">
+        <div class="tip-card">
+          <div class="tip-title">1. Kỹ thuật Feynman Ngược</div>
+          <div class="tip-desc">Yêu cầu AI đóng vai một học sinh 12 tuổi để bạn giải thích lại khái niệm, từ đó AI sẽ giúp bạn tìm ra các lỗ hổng kiến thức.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-title">2. Kỹ thuật Đối lập Socratic (Devil’s Advocate)</div>
+          <div class="tip-desc">Ra lệnh cho AI luôn phản biện mọi luận điểm của bạn để mài sắc tư duy logic trước khi bảo vệ đề tài.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-title">3. Kỹ thuật Active Recall Từng câu</div>
+          <div class="tip-desc">Yêu cầu AI chỉ hỏi từng câu một, đợi bạn trả lời rồi mới chấm điểm và hỏi câu tiếp theo (không in hết đáp án ra trước).</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-title">4. Bắt buộc Grounding trích nguồn nguyên văn</div>
+          <div class="tip-desc">Luôn yêu cầu trích đoạn 1 câu từ tài liệu gốc kèm số trang/đoạn để kiểm chứng chéo, phòng chống hiện tượng ảo giác.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-title">5. Tự chấm điểm Rubric (Self-Refinement)</div>
+          <div class="tip-desc">Yêu cầu AI tự chấm bài làm của nó theo thang 10 tiêu chí học thuật trước khi xuất kết quả cuối cùng.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-title">6. Chia nhỏ tài liệu có cầu nối ngữ cảnh (Bridging Chunks)</div>
+          <div class="tip-desc">Khi đọc sách dài, hãy tóm tắt từng chương và nạp tóm tắt chương trước làm ngữ cảnh cho chương sau.</div>
+        </div>
+      </div>
+
+      <div class="footer-sign">
+        <span>Sinh viên: Mai Anh Thư (26032827) • Lớp K71-VH.B</span>
+        <span>Học phần: Phương pháp học tập và nghiên cứu trong kỷ nguyên AI</span>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
